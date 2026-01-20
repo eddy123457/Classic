@@ -24,25 +24,27 @@
     e.preventDefault();
     target.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  
-//   Our Services - service preselect option
-  document.addEventListener("DOMContentLoaded", function () {
-  try {
-    var params = new URLSearchParams(window.location.search);
-    var service = params.get("service");
-    if (!service) return;
 
-    var boxes = document.querySelectorAll('input[type="checkbox"][name="services[]"]');
-    for (var i = 0; i < boxes.length; i++) {
-      if (boxes[i].value === service) {
-        boxes[i].checked = true;
-        break;
+  //   Our Services - service preselect option
+  document.addEventListener("DOMContentLoaded", function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var service = params.get("service");
+      if (!service) return;
+
+      var boxes = document.querySelectorAll(
+        'input[type="checkbox"][name="services[]"]'
+      );
+      for (var i = 0; i < boxes.length; i++) {
+        if (boxes[i].value === service) {
+          boxes[i].checked = true;
+          break;
+        }
       }
+    } catch (err) {
+      console.warn("service preselect failed:", err);
     }
-  } catch (err) {
-    console.warn("service preselect failed:", err);
-  }
-});
+  });
 
   /* =========================
      Reveal on scroll
@@ -80,91 +82,7 @@
     }
   });
 
-  /* =========================
-     Mega Menu (overlay)
-  ========================= */
-  const openBtn = document.querySelector("[data-mega-open]");
-  const mega = document.querySelector("[data-mega]");
-
-  if (openBtn && mega) {
-    const closeEls = mega.querySelectorAll("[data-mega-close]");
-    const tabButtons = mega.querySelectorAll("[data-mega-tab]");
-    const panels = mega.querySelectorAll("[data-mega-panel]");
-    let lastFocused = null;
-
-    const lockScroll = (locked) => {
-      document.documentElement.style.overflow = locked ? "hidden" : "";
-    };
-
-    const activateTab = (key) => {
-      tabButtons.forEach((b) =>
-        b.classList.toggle("is-active", b.dataset.megaTab === key)
-      );
-      panels.forEach((p) =>
-        p.classList.toggle("is-active", p.dataset.megaPanel === key)
-      );
-    };
-
-    const setOpen = (isOpen) => {
-      if (isOpen) {
-        lastFocused = document.activeElement;
-
-        mega.hidden = false;
-        openBtn.setAttribute("aria-expanded", "true");
-        lockScroll(true);
-
-        // Default to current active section if present
-        const current = mega.querySelector(".mega__section.is-active");
-        if (current?.dataset?.megaTab) activateTab(current.dataset.megaTab);
-
-        const focusTarget =
-          mega.querySelector(".mega__close") || mega.querySelector("a,button");
-        if (focusTarget) focusTarget.focus();
-        return;
-      }
-
-      mega.hidden = true;
-      openBtn.setAttribute("aria-expanded", "false");
-      lockScroll(false);
-
-      if (lastFocused?.focus) lastFocused.focus();
-    };
-
-    // Open / close
-    openBtn.addEventListener("click", () => setOpen(true));
-    closeEls.forEach((el) => el.addEventListener("click", () => setOpen(false)));
-
-    // Tab switching
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => activateTab(btn.dataset.megaTab));
-    });
-
-    // ESC closes
-    document.addEventListener("keydown", (e) => {
-      if (!mega.hidden && e.key === "Escape") setOpen(false);
-    });
-
-    // Focus trap
-    document.addEventListener("keydown", (e) => {
-      if (mega.hidden || e.key !== "Tab") return;
-
-      const focusables = mega.querySelectorAll(
-        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
-      );
-      if (!focusables.length) return;
-
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
-  }
+ 
 
   /* =========================
      Form validation (hero/index form)
@@ -270,9 +188,14 @@
     }
 
     // Clear errors/status
-    ["firstName", "lastName", "email", "phone", "zip", "services"].forEach((k) =>
-      err(k, "")
-    );
+    [
+      "firstName",
+      "lastName",
+      "email",
+      "phone",
+      "zip",
+      "services"
+    ].forEach((k) => err(k, ""));
     setStatus("");
 
     // Services validation: at least one checkbox OR "other" text
@@ -360,7 +283,11 @@
   // Index hero form data-attrs
   const homeForm = document.getElementById("quoteForm");
   if (homeForm) {
-    setupServiceOther(homeForm, "[data-svc-other-chk]", "[data-svc-other-text]");
+    setupServiceOther(
+      homeForm,
+      "[data-svc-other-chk]",
+      "[data-svc-other-text]"
+    );
   }
 })();
 
@@ -373,115 +300,6 @@
 })();
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-(() => {
-  const toggleBtn = document.querySelector("[data-mega-toggle]");
-  const mega = document.querySelector("[data-mega]");
-  if (!toggleBtn || !mega) return;
-
-  const closeTargets = mega.querySelectorAll("[data-mega-close]");
-  let lastFocus = null;
-
-  function setOpen(isOpen) {
-    toggleBtn.setAttribute("aria-expanded", String(isOpen));
-    toggleBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-
-    mega.hidden = !isOpen;
-    document.body.classList.toggle("is-megaOpen", isOpen);
-
-    // scroll lock
-    document.documentElement.style.overflow = isOpen ? "hidden" : "";
-    document.body.style.overflow = isOpen ? "hidden" : "";
-
-    if (isOpen) {
-      lastFocus = document.activeElement;
-      // focus first focusable element inside menu
-      const first = mega.querySelector(
-        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      );
-      if (first) first.focus({ preventScroll: true });
-    } else {
-      // return focus to button
-      if (lastFocus && typeof lastFocus.focus === "function") {
-        lastFocus.focus({ preventScroll: true });
-      } else {
-        toggleBtn.focus({ preventScroll: true });
-      }
-    }
-  }
-
-  function isOpen() {
-    return toggleBtn.getAttribute("aria-expanded") === "true";
-  }
-
-  function openMenu() { setOpen(true); }
-  function closeMenu() { setOpen(false); }
-  function toggleMenu() { setOpen(!isOpen()); }
-
-  // Toggle button click
-  toggleBtn.addEventListener("click", toggleMenu);
-
-  // Backdrop + any [data-mega-close] click closes
-  closeTargets.forEach((el) => el.addEventListener("click", closeMenu));
-
-  // Escape closes
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isOpen()) closeMenu();
-  });
-
-  // Basic focus trap (keeps tab inside the menu)
-  mega.addEventListener("keydown", (e) => {
-    if (e.key !== "Tab") return;
-
-    const focusables = mega.querySelectorAll(
-      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    );
-    if (!focusables.length) return;
-
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  });
-})();
-
-
-
-document.querySelector("#megaNav .mega__sections")
-  .addEventListener("click", (e) => {
-    const btn = e.target.closest(".mega__section[data-mega-tab]");
-    if (!btn) return;
-
-    const mega = btn.closest(".mega");
-    const key = btn.getAttribute("data-mega-tab");
-
-    mega.querySelectorAll(".mega__section").forEach(b => {
-      b.classList.toggle("is-active", b === btn);
-    });
-
-    mega.querySelectorAll(".mega__tab").forEach(p => {
-      p.classList.toggle("is-active", p.getAttribute("data-mega-panel") === key);
-    });
-  }, true); // <-- capture phase
-
 (() => {
   const topbar = document.querySelector(".topbar");
   if (!topbar) return;
@@ -489,8 +307,8 @@ document.querySelector("#megaNav .mega__sections")
   let lastY = window.scrollY || 0;
   let ticking = false;
 
-  const SHOW_AT_TOP_Y = 8;     // when near top, always show full header
-  const DELTA = 6;             // ignore tiny scroll jitters
+  const SHOW_AT_TOP_Y = 8; // when near top, always show full header
+  const DELTA = 6; // ignore tiny scroll jitters
 
   function update() {
     ticking = false;
@@ -522,52 +340,14 @@ document.querySelector("#megaNav .mega__sections")
     lastY = y;
   }
 
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      ting = true;
-      requestAnimationFrame(update);
-    }
-  }, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
 })();
-
-
-
-
-
-
-
-
-
-
-// <script>
-// document.addEventListener("DOMContentLoaded", () => {
-//   const params = new URLSearchParams(window.location.search);
-//   const service = params.get("service");
-//   if (!service) return;
-
-//   // Find the matching checkbox by value and check it
-//   const checkbox = document.querySelector(
-//     `input[type="checkbox"][name="services[]"][value="${CSS.escape(service)}"]`
-//   );
-//   if (checkbox) checkbox.checked = true;
-
-//   // Optional: scroll to the form
-//   const form = checkbox?.closest("form");
-//   if (form) form.scrollIntoView({ behavior: "smooth", block: "start" });
-// });
-// </script>
-
-
-
-// <script>
-// document.addEventListener("DOMContentLoaded", () => {
-// //   const params = new URLSearchParams(window.location.search);
-// //   const service = params.get("service");
-// //   if (!service) return;
-
-// //   const cb = document.querySelector(
-// //     `input[type="checkbox"][name="services[]"][value="${CSS.escape(service)}"]`
-// //   );
-// //   if (cb) cb.checked = true;
-// });
-// </script>

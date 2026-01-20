@@ -21,9 +21,9 @@
 
 .btn--primary {
   background: linear-gradient(
-  140deg,
-  rgba(232, 195, 106, 0.98),
-  rgba(232, 195, 106, 0.78)
+    140deg,
+    rgba(232, 195, 106, 0.98),
+    rgba(232, 195, 106, 0.78)
   );
   color: #111;
   box-shadow: 0 14px 34px rgba(232, 195, 106, 0.14);
@@ -38,4 +38,3 @@
 .btn--full {
   width: 100%;
 }
-

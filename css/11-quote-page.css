@@ -17,15 +17,15 @@ Clean + centered card. Minimal “bubble” vibes.
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-  900px 520px at 18% 0%,
-  rgba(232, 195, 106, 0.12),
-  transparent 60%
-  ),
-  radial-gradient(
-  900px 520px at 88% 10%,
-  rgba(138, 211, 255, 0.08),
-  transparent 60%
-  );
+      900px 520px at 18% 0%,
+      rgba(232, 195, 106, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 520px at 88% 10%,
+      rgba(138, 211, 255, 0.08),
+      transparent 60%
+    );
   opacity: 0.9;
 }
 
@@ -161,9 +161,9 @@ If you want them gone, delete this whole block + the HTML. */
   cursor: pointer;
 
   background: linear-gradient(
-  140deg,
-  rgba(232, 195, 106, 0.98),
-  rgba(232, 195, 106, 0.78)
+    140deg,
+    rgba(232, 195, 106, 0.98),
+    rgba(232, 195, 106, 0.78)
   );
   color: #111;
   box-shadow: 0 16px 36px rgba(232, 195, 106, 0.12);

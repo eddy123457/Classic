@@ -6,10 +6,10 @@ PAGE SECTIONS
 }
 .section--alt {
   background: linear-gradient(
-  180deg,
-  transparent,
-  rgba(255, 255, 255, 0.02),
-  transparent
+    180deg,
+    transparent,
+    rgba(255, 255, 255, 0.02),
+    transparent
   );
 }
 .section__head {
@@ -20,10 +20,10 @@ PAGE SECTIONS
 /* Hero */
 .hero {
   position: relative;
-/*   min-height: 80vh; */
+  /*   min-height: 80vh; */
   min-height: 100vh;
-/*   padding: clamp(58px, 7vw, 92px) 0; */
-    padding: 0 0 clamp(58px, 7vw, 92px); /* remove top padding  */
+  /*   padding: clamp(58px, 7vw, 92px) 0; */
+  padding: 0 0 clamp(58px, 7vw, 92px); /* remove top padding  */
   overflow: hidden;
 }
 
@@ -34,12 +34,11 @@ PAGE SECTIONS
   gap: clamp(18px, 4vw, 40px);
   align-items: start;
   position: relative;
-/*   top: -94px; /* increase to move higher */ 
-    z-index: 2;
+  /*   top: -94px; /* increase to move higher */
+  z-index: 2;
 
   /* push content down, but keep video at the top */
   padding-top: calc(var(--topbar-h, 72px) + clamp(24px, 4vw, 56px));
-
 }
 
 .hero__actions {
@@ -55,16 +54,16 @@ PAGE SECTIONS
   gap: 10px;
 }
 
-.hero__media{
+.hero__media {
   position: absolute;
   inset: 0;
   z-index: 0;
 }
 
-.hero__video{
+.hero__video {
   width: 100%;
   height: 100%;
-  object-fit: cover;     /* critical */
+  object-fit: cover; /* critical */
   object-position: center;
 }
 
@@ -87,21 +86,22 @@ PAGE SECTIONS
   z-index: 2;
 }
 
-@media (prefers-reduced-motion: reduce){
-  .hero__video{ display: none; }
-  .hero__media{
+@media (prefers-reduced-motion: reduce) {
+  .hero__video {
+    display: none;
+  }
+  .hero__media {
     background: url("/assets/hero.jpg") center/cover no-repeat;
   }
 }
-@media (max-width: 768px){
-  .hero__video{ display: none; }
-  .hero__media{
+@media (max-width: 768px) {
+  .hero__video {
+    display: none;
+  }
+  .hero__media {
     background: url("/assets/hero.jpg") center/cover no-repeat;
   }
 }
-
-
-
 
 .proof {
   background: rgba(255, 255, 255, 0.06);
@@ -128,8 +128,8 @@ PAGE SECTIONS
 }
 
 .hero__card {
-  background: rgba(0, 0, 0, .6);
-/*   background: rgba(255, 255, 255, 0.06); */
+  background: rgba(0, 0, 0, 0.6);
+  /*   background: rgba(255, 255, 255, 0.06); */
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
@@ -217,7 +217,7 @@ PAGE SECTIONS
   border-radius: var(--radius);
   padding: 18px;
   transition: transform 180ms ease, background 180ms ease,
-  border-color 180ms ease;
+    border-color 180ms ease;
 }
 .card:hover {
   transform: translateY(-2px);

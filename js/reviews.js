@@ -12,7 +12,7 @@
     jsonUrl: section.dataset.reviewsSrc || "data/google-reviews.json",
     fallbackGoogleUrl: section.dataset.googleUrl || "",
     maxCards: 6,
-    maxChars: 320,
+    maxChars: 320
   };
 
   const elGrid = document.getElementById("reviews-grid");
@@ -36,7 +36,11 @@
     if (!iso) return "";
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "";
-    return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    return d.toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric"
+    });
   };
 
   const clampText = (text, maxChars) => {
@@ -44,7 +48,8 @@
     if (t.length <= maxChars) return { short: t, clamped: false };
     const cut = t.slice(0, maxChars);
     const lastSpace = cut.lastIndexOf(" ");
-    const short = (lastSpace > 120 ? cut.slice(0, lastSpace) : cut).trim() + "…";
+    const short =
+      (lastSpace > 120 ? cut.slice(0, lastSpace) : cut).trim() + "…";
     return { short, clamped: true };
   };
 
@@ -65,8 +70,8 @@
   };
 
   const renderSummary = (avg, count) => {
-    const a = (typeof avg === "number") ? avg.toFixed(1) : "";
-    const c = (typeof count === "number") ? count.toLocaleString() : "";
+    const a = typeof avg === "number" ? avg.toFixed(1) : "";
+    const c = typeof count === "number" ? count.toLocaleString() : "";
     if (!a || !c) return "";
     return `<span><span class="rv-gold">${a}★</span> ${c} reviews</span>`;
   };
@@ -84,7 +89,9 @@
       <article class="review-card">
         <div class="review-top">
           <div class="review-author">
-            <img class="review-avatar" src="${escapeHtml(avatar)}" alt="" loading="lazy"
+            <img class="review-avatar" src="${escapeHtml(
+              avatar
+            )}" alt="" loading="lazy"
                  onerror="this.style.display='none';" />
             <div style="min-width:0;">
               <div class="review-name" title="${name}">${name}</div>
@@ -103,7 +110,9 @@
 
         ${
           url
-            ? `<a class="review-more" href="${escapeHtml(url)}" target="_blank" rel="noopener">
+            ? `<a class="review-more" href="${escapeHtml(
+                url
+              )}" target="_blank" rel="noopener">
                  ${clamped ? "Read more" : "View on Google"}
                </a>`
             : ``
@@ -159,7 +168,10 @@
         return tb - ta;
       });
 
-      elGrid.innerHTML = reviews.slice(0, CONFIG.maxCards).map(renderCard).join("");
+      elGrid.innerHTML = reviews
+        .slice(0, CONFIG.maxCards)
+        .map(renderCard)
+        .join("");
       showSuccess();
     } catch (e) {
       console.error("[reviews] failed:", e);

@@ -15,20 +15,21 @@
   z-index: 1500;
 }
 
-
 /* When menu is open, lock topbar in place */
 body.is-megaOpen .topbar,
 html.is-megaOpen .topbar {
-  position: fixed; /* prevents sticky recalcs/jumps */
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  width: 100%;
+
   transform: none !important; /* defeats hide-on-scroll translate */
   transition: none !important; /* defeats slide animations */
+}
 
-/*  background of the top bar when menu is open  */
-  background: rgba(7, 10, 16, 1); 
+/* so the menu button doesnt move when it is clicked */
+body.is-megaOpen .topbar {
+  width: 97%;
 }
 
 .topbar__inner {
@@ -45,7 +46,6 @@ html.is-megaOpen .topbar {
   align-items: left;
   gap: 12px;
 }
-
 
 /*
 *
@@ -87,14 +87,13 @@ html.is-megaOpen .topbar {
 
 /* Make sure inner wrappers aren't adding a background */
 .topbar__inner,
-.topbar__inner *{
+.topbar__inner * {
   background: transparent;
 }
 
-
 .topbar::before,
 .topbar::after,
-.topbar__inner{
+.topbar__inner {
   background: transparent !important;
 }
 
@@ -111,7 +110,7 @@ html.is-megaOpen .topbar {
   gap: 1px;
   color: var(--text);
   text-decoration: none;
-  
+
   margin-right: auto;
 }
 
@@ -144,7 +143,3 @@ html.is-megaOpen .topbar {
   opacity: 30%;
   pointer-events: none;
 }
-
-
-
-

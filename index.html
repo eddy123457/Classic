@@ -88,8 +88,9 @@
         </a>
 
         <button class="menuBtn" type="button" aria-haspopup="dialog" aria-controls="megaNav" aria-expanded="false" aria-label="Open menu" data-mega-toggle>
-          <span class="menuBtn__label">Menu</span>
-          
+          <span class="menuBtn__label menuBtn__label--closed">Menu</span>
+          <span class="menuBtn__label menuBtn__label--open">Close</span>
+
           <span class="menuBtn__icon" aria-hidden="true">
             <i></i><i></i>
           </span>
@@ -113,7 +114,7 @@
           <button class="mega__section" type="button" data-mega-tab="siding">Siding</button>
           <button class="mega__section" type="button" data-mega-tab="windows">Windows</button>
           <button class="mega__section" type="button" data-mega-tab="doors">Doors</button>
-          
+
           <button class="mega__section" type="button" data-mega-tab="about">About</button>
 
           <div class="mega__sectionsFooter">
@@ -144,8 +145,7 @@
               </aside>
             </div>
           </section>
-          
-          
+
           <!-- Roofing -->
           <section class="mega__tab" data-mega-panel="roofing">
             <h2 class="mega__h">Roofing</h2>
@@ -222,8 +222,6 @@
               </aside>
             </div>
           </section>
-
-          
 
           <!-- About -->
           <section class="mega__tab" data-mega-panel="about">
@@ -371,13 +369,13 @@
               <label class="label">
                 Services needed <span style="color:#ffb4b4">*</span>
               </label>
-        
+
               <div class="svc-grid svc-grid--dark">
                 <label class="svc svc--dark">
                   <input type="checkbox" name="services[]" value="Decks" />
                   <span>Decks</span>
                 </label>
-                
+
                 <label class="svc svc--dark">
                   <input type="checkbox" name="services[]" value="Roofing" />
                   <span>Roofing</span>
@@ -454,7 +452,7 @@
         </header>
 
         <div class="grid grid--3" data-reveal>
-          
+
           <a class="svcCard" href="/quote.html?service=Decks">
             <img class="svcCard__img" src="https://assets.codepen.io/16060153/deck%3F.jpg" alt="Repairs & rebuilds, railings." loading="lazy">
             <span class="svcCard__shade" aria-hidden="true"></span>
@@ -462,7 +460,7 @@
             <span class="svcCard__desc">Repairs & rebuilds, railings.</span>
             <span class="card__link">Get a deck quote →</span>
           </a>
-          
+
           <a class="svcCard" href="/quote.html?service=Roofing">
             <img class="svcCard__img" src="https://assets.codepen.io/16060153/Screenshot%202026-01-18%20at%207.56.41%E2%80%AFPM.png" alt="Replacement, repairs, storm damage." loading="lazy">
             <span class="svcCard__shade" aria-hidden="true"></span>
@@ -470,7 +468,7 @@
             <span class="svcCard__desc">Replacement, repairs, storm damage.</span>
             <span class="card__link">Get a roof quote →</span>
           </a>
-          
+
           <a class="svcCard" href="/quote.html?service=Siding">
             <img class="svcCard__img" src="https://assets.codepen.io/16060153/Screenshot%202026-01-18%20at%207.01.00%E2%80%AFPM.png" alt="Vinyl, fiber cement, trim wrap." loading="lazy">
             <span class="svcCard__shade" aria-hidden="true"></span>
@@ -486,8 +484,7 @@
             <span class="svcCard__desc">Energy upgrades and replacements.</span>
             <span class="card__link">Get a window quote →</span>
           </a>
-          
-          
+
           <a class="svcCard" href="/quote.html?service=Porches/Porticos">
             <img class="svcCard__img" src="https://assets.codepen.io/16060153/Screenshot%202026-01-18%20at%208.20.26%E2%80%AFPM.png" alt="Replacement, repairs, storm damage." loading="lazy">
             <span class="svcCard__shade" aria-hidden="true"></span>
@@ -495,7 +492,7 @@
             <span class="svcCard__desc">Replacement, repairs, storm damage.</span>
             <span class="card__link">Get a porch quote →</span>
           </a>
-                
+
           <a class="svcCard" href="/quote.html?service=Doors">
             <img class="svcCard__img" src="https://assets.codepen.io/16060153/door.webp" alt="Entry, sliding, storm doors." loading="lazy">
             <span class="svcCard__shade" aria-hidden="true"></span>
@@ -504,7 +501,7 @@
             <span class="card__link">Get a door quote →</span>
           </a>
 
-<!--           <a class="svcCard" href="/quote.html?service=Gutters">
+          <!--           <a class="svcCard" href="/quote.html?service=Gutters">
             <img class="svcCard__img" src="/assets/services/gutter.jpg" alt="Seamless gutters and guards." loading="lazy">
             <span class="svcCard__shade" aria-hidden="true"></span>
             <span class="svcCard__title">Gutter</span>
@@ -541,7 +538,7 @@
     </section>
 
     <!-- Reviews -->
-<!--     <section class="section section--alt" id="reviews">
+    <!--     <section class="section section--alt" id="reviews">
       <div class="container">
         <header class="section__head">
           <h2 class="h2" data-reveal>Homeowners trust us</h2>
@@ -564,67 +561,54 @@
         </div>
       </div>
     </section> -->
-    
+
     <!-- =========================
      GOOGLE REVIEWS (SEO-friendly HTML)
      Renders from /data/google-reviews.json (cached server-side)
 ========================= -->
-<!-- <section class="section section--alt" id="reviews" aria-labelledby="reviews-title"> -->
-  <section
-  class="reviews"
-  id="reviews"
-  aria-labelledby="reviews-title"
-  data-reviews-src="data/google-reviews.json"
-  data-google-url="https://www.google.com/search?q=Classic+Remodeling+reviews"
->
-  <div class="reviews-inner">
-    <header class="reviews-head">
-      <div class="reviews-titlewrap">
-        <h2 id="reviews-title">Homeowners trust us</h2>
-        <p class="reviews-sub">
-          Real customer feedback — updated automatically as new reviews come in.
-        </p>
+    <!-- <section class="section section--alt" id="reviews" aria-labelledby="reviews-title"> -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title" data-reviews-src="data/google-reviews.json" data-google-url="https://www.google.com/search?q=Classic+Remodeling+reviews">
+      <div class="reviews-inner">
+        <header class="reviews-head">
+          <div class="reviews-titlewrap">
+            <h2 id="reviews-title">Homeowners trust us</h2>
+            <p class="reviews-sub">
+              Real customer feedback — updated automatically as new reviews come in.
+            </p>
+          </div>
+
+          <div class="reviews-actions">
+            <!-- These get filled by JS once JSON loads -->
+            <div class="reviews-summary" id="reviews-summary" aria-live="polite"></div>
+
+            <a class="btn btn-ghost" id="reviews-google-link" href="#" target="_blank" rel="noopener">
+              Read all on Google
+            </a>
+          </div>
+        </header>
+
+        <!-- Loading skeleton -->
+        <div class="reviews-grid reviews-skeleton" id="reviews-skeleton" aria-hidden="true">
+          <article class="review-card sk"></article>
+          <article class="review-card sk"></article>
+          <article class="review-card sk"></article>
+        </div>
+
+        <!-- Real cards render here -->
+        <div class="reviews-grid" id="reviews-grid" hidden></div>
+
+        <!-- Error state -->
+        <div class="reviews-error" id="reviews-error" hidden>
+          <p><strong>Reviews are temporarily unavailable.</strong></p>
+          <p>
+            Please check back shortly or view them directly on Google.
+          </p>
+          <a class="btn btn-primary" id="reviews-google-link-2" href="#" target="_blank" rel="noopener">
+            View on Google
+          </a>
+        </div>
       </div>
-
-      <div class="reviews-actions">
-        <!-- These get filled by JS once JSON loads -->
-        <div class="reviews-summary" id="reviews-summary" aria-live="polite"></div>
-
-        <a
-          class="btn btn-ghost"
-          id="reviews-google-link"
-          href="#"
-          target="_blank"
-          rel="noopener"
-        >
-          Read all on Google
-        </a>
-      </div>
-    </header>
-
-    <!-- Loading skeleton -->
-    <div class="reviews-grid reviews-skeleton" id="reviews-skeleton" aria-hidden="true">
-      <article class="review-card sk"></article>
-      <article class="review-card sk"></article>
-      <article class="review-card sk"></article>
-    </div>
-
-    <!-- Real cards render here -->
-    <div class="reviews-grid" id="reviews-grid" hidden></div>
-
-    <!-- Error state -->
-    <div class="reviews-error" id="reviews-error" hidden>
-      <p><strong>Reviews are temporarily unavailable.</strong></p>
-      <p>
-        Please check back shortly or view them directly on Google.
-      </p>
-      <a class="btn btn-primary" id="reviews-google-link-2" href="#" target="_blank" rel="noopener">
-        View on Google
-      </a>
-    </div>
-  </div>
-</section>
-
+    </section>
 
     <!-- CTA -->
     <section class="section section--ctaCenter">
@@ -740,6 +724,7 @@
     </footer>
   </main>
   <script src="/js/reviews.js"></script>
+  <script src="/js/menuBtn.js"></script>
   <script src="main.js" defer></script>
 </body>
 

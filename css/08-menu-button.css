@@ -7,7 +7,6 @@ Fixes the “moves when clicked” issue by:
 - preventing any active state from nudging it
 ========================================================= */
 .menuBtn {
-  
   display: inline-grid;
   grid-auto-flow: column;
   align-items: center;
@@ -15,7 +14,7 @@ Fixes the “moves when clicked” issue by:
 
   /* lock the box so states can't change size */
   box-sizing: border-box;
-  line-height: 1;                 /* prevents text baseline wiggle */
+  line-height: 1; /* prevents text baseline wiggle */
   padding: 10px 14px;
   border-radius: 999px;
 
@@ -43,13 +42,13 @@ Fixes the “moves when clicked” issue by:
   transform: translateZ(0); /* explicitly no translate */
 }
 
-.menuBtn__labelWrap{
+.menuBtn__labelWrap {
   display: inline-grid;
   width: 6.5ch; /* adjust: big enough for the longer label */
 }
 
 .menuBtn__label--open,
-.menuBtn__label--closed{
+.menuBtn__label--closed {
   grid-area: 1 / 1;
   white-space: nowrap;
 }
@@ -65,14 +64,20 @@ Fixes the “moves when clicked” issue by:
 
 /* If you are using aria-expanded styles elsewhere, lock them too */
 .menuBtn[aria-expanded="true"] {
-  padding: 10px 14px;             /* re-assert */
-  border-width: 1px;              /* re-assert */
+  padding: 10px 14px; /* re-assert */
+  border-width: 1px; /* re-assert */
 }
 
 /* label swap (keep as-is) */
-.menuBtn__label--open { display: none; }
-body.is-megaOpen .menuBtn__label--closed { display: none; }
-body.is-megaOpen .menuBtn__label--open { display: inline; }
+.menuBtn__label--open {
+  display: none;
+}
+body.is-megaOpen .menuBtn__label--closed {
+  display: none;
+}
+body.is-megaOpen .menuBtn__label--open {
+  display: inline;
+}
 
 /* ===== Menu button morph (hamburger -> X) ===== */
 .menuBtn__icon {
@@ -93,8 +98,12 @@ body.is-megaOpen .menuBtn__label--open { display: inline; }
   transition: transform 220ms ease, top 220ms ease, opacity 160ms ease;
 }
 
-.menuBtn__icon i:nth-child(1) { top: 3px; }
-.menuBtn__icon i:nth-child(2) { top: 11px; }
+.menuBtn__icon i:nth-child(1) {
+  top: 3px;
+}
+.menuBtn__icon i:nth-child(2) {
+  top: 11px;
+}
 
 /* When open: lines cross */
 .menuBtn[aria-expanded="true"] .menuBtn__icon i:nth-child(1) {
@@ -104,4 +113,14 @@ body.is-megaOpen .menuBtn__label--open { display: inline; }
 .menuBtn[aria-expanded="true"] .menuBtn__icon i:nth-child(2) {
   top: 7px;
   transform: rotate(-45deg);
+}
+
+.menuBtn__label--open {
+  display: none;
+}
+body.is-megaOpen .menuBtn__label--closed {
+  display: none;
+}
+body.is-megaOpen .menuBtn__label--open {
+  display: inline;
 }

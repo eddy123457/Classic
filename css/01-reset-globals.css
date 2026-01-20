@@ -12,7 +12,6 @@ html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
   overflow-y: scroll;
-  
 }
 
 body {
@@ -24,5 +23,3 @@ img {
   height: auto;
   display: block;
 }
-
-
