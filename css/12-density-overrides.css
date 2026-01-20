@@ -1,0 +1,100 @@
+/* =========================================================
+DENSITY OVERRIDES (PUT THIS LAST IN styles.css)
+One place to tighten ALL form spacing (home + quote).
+========================================================= */
+
+:root {
+  /* --- Form sizing knobs --- */
+  --field-h: 38px; /* input height */
+  --pad-y: 8px; /* input vertical padding */
+  --pad-x: 10px; /* input horizontal padding */
+  --gap: 8px; /* vertical spacing between fields */
+  --label-gap: 4px; /* label to input spacing */
+  --textarea-min: 58px; /* textarea minimum height */
+
+  /* --- Card spacing knobs --- */
+  --card-pad: 12px; /* card padding */
+
+  /* --- Services grid knobs --- */
+  --svc-gap: 7px; /* grid gap */
+  --svc-pad-y: 7px; /* service chip padding Y */
+  --svc-pad-x: 9px; /* service chip padding X */
+}
+
+/* ---------- Shared form spacing (HOME + QUOTE) ---------- */
+.form {
+  margin-top: var(--gap);
+}
+.form__row {
+  margin-bottom: var(--gap);
+}
+
+.label,
+.field label {
+  margin: 0 0 var(--label-gap);
+  font-size: 11.5px;
+}
+
+/* Homepage inputs */
+.input {
+  height: var(--field-h);
+  padding: var(--pad-y) var(--pad-x);
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.1;
+}
+
+/* Quote page inputs */
+.quote-form {
+  gap: var(--gap);
+}
+
+.quote-form input,
+.quote-form textarea {
+  padding: var(--pad-y) var(--pad-x);
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.1;
+}
+.quote-form input {
+  height: var(--field-h);
+}
+
+/* Textareas (home + quote) */
+.input--area,
+.quote-form textarea {
+  min-height: var(--textarea-min);
+  max-height: 84px;
+  resize: none;
+}
+
+/* Compact error text */
+.error,
+.err {
+  margin-top: 3px;
+  min-height: 12px;
+  font-size: 11px;
+}
+
+/* Cards that hold forms */
+.hero__card,
+.quote-card {
+  padding: var(--card-pad);
+}
+
+/* Buttons slightly tighter */
+.btn--full {
+  padding: 10px 12px;
+}
+.quote-btn {
+  padding: 11px 12px;
+  border-radius: 14px;
+  font-size: 13.5px;
+}
+.fineprint,
+.quote-fine {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+

@@ -1,0 +1,194 @@
+/* =========================================================
+MULTI-SERVICE UI (HOME + QUOTE)
+========================================================= */
+.svc-grid {
+  display: grid;
+  
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+/*   gap: 16px;   */
+  gap: var(--svc-gap);
+}
+
+.svc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--svc-pad-y) var(--svc-pad-x);
+  border-radius: 10px; /* clean, not bubbly */
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  user-select: none;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.svc input {
+  width: 14px;
+  height: 14px;
+}
+
+.svc-other {
+  display: grid;
+  margin-top: 6px;
+  gap: 7px;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+}
+
+.svc-other__input,
+.svc-other__input--dark {
+  width: 100%;
+  height: var(--field-h);
+  padding: var(--pad-y) var(--pad-x);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.22);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Dark helper (homepage hero) */
+.svc--dark {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.88);
+}
+.svc--dark input {
+  accent-color: rgba(232, 195, 106, 0.95);
+}
+.svc-other__input--dark::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Big clean service cards */
+.svcCard{
+  position: relative;
+  display: grid;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  place-items: center;
+  
+  max-width: 420px;
+  max-height: 620px;               /* make the area bigger */
+
+  border-radius: 5px;               /* rounds the box  */
+  overflow: hidden;
+  text-decoration: none;
+/*   border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.35); */
+  transform: translateZ(0);
+  gap: 5px;
+/*   margin: 80px; */
+  padding: 18px;
+  aspect-ratio: 4 / 5;
+  
+}
+
+
+
+
+
+  
+
+/* Centered text */
+.svcCard__title{
+  position: relative;
+  z-index: 1;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-size: clamp(18px, 2.2vw, 24px);
+  color: rgba(255,255,255,0.95);
+  text-align: center;
+  color: #fff;
+}
+
+.svcCard__desc{
+  position: relative;
+  font-size: 14px;
+  color: #fff;
+  opacity: 1;
+  z-index: 1;
+}
+
+.card__link{
+/*   position: relative; */
+  margin: 0 !important;
+  font-weight: 900;
+  font-size: clamp(13px, 2.2vw, 14px);
+  color: var(--brand-gold, #e8c36a);
+  opacity: 1;
+  z-index: 1;
+}
+
+/* dark overlay so white text reads well */
+.svcCard__shade{
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.72),
+    rgba(0,0,0,0.15) 55%,
+    rgba(0,0,0,0) 100%
+  );
+  z-index: 1;
+}
+
+
+
+/* Hover/focus */
+.svcCard:hover{
+  transform: translateY(-2px);
+  border-color: rgba(232,195,106,0.30);
+}
+
+.svcCard:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(232,195,106,0.18), 0 18px 50px rgba(0,0,0,0.35);
+}
+
+  /* image fills the whole card */
+.svcCard__img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* stacks title -> desc -> link at bottom */
+.svcCard__content{
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+  opacity: 1;
+  display: grid;
+  gap: 8px;
+  color: #fff; /* makes everything inside white by default */
+}
+
+.svcCard__title,
+.svcCard__desc,
+.card__link{
+  text-shadow: 0 8px 22px rgba(0,0,0,0.55);
+}
+
+@media (max-width: 980px){
+  .servicesGrid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px){
+  .servicesGrid{ grid-template-columns: 1fr; }
+  .svcCard{ min-height: 140px; }
+}
+
+@media (max-width: 980px){
+  .svc-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px){
+  .svc-grid{ grid-template-columns: 1fr; }
+}

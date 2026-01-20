@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0f17" />
+
+  <title>Classic Remodeling, Inc. | Exterior Remodeling</title>
+  <meta name="description" content="Exterior remodeling you can trust — roofing, siding, windows, doors, decks. Fast quotes, clean installs, warranty-backed work." />
+  <link rel="canonical" href="https://classicremodelinginc.com/" />
+
+  <!-- Performance -->
+  <link rel="preload" as="image" href="assets/hero.avif" fetchpriority="high" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/css/01-reset-globals.css" />
+  <link rel="stylesheet" href="/css/02-theme-tokens.css" />
+  <link rel="stylesheet" href="/css/03-page-base.css" />
+  <link rel="stylesheet" href="/css/04-accessibility.css" />
+  <link rel="stylesheet" href="/css/05-typography.css" />
+  <link rel="stylesheet" href="/css/06-buttons.css" />
+  <link rel="stylesheet" href="/css/07-topbar.css" />
+  <link rel="stylesheet" href="/css/08-menu-button.css" />
+  <link rel="stylesheet" href="/css/09-mega-menu.css" />
+  <link rel="stylesheet" href="/css/10-page-sections.css" />
+  <link rel="stylesheet" href="/css/11-quote-page.css" />
+  <link rel="stylesheet" href="/css/12-density-overrides.css" />
+  <link rel="stylesheet" href="/css/13-multi-service.css" />
+  <link rel="stylesheet" href="/css/14-phone-icon.css" />
+  <link rel="stylesheet" href="/css/15-mobile-tweaks.css" />
+  <link rel="stylesheet" href="/css/16-footer.css" />
+  <link rel="stylesheet" href="/css/17-reviews.css" />
+
+  <!-- Local Business Schema (edit details) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://classicremodelinginc.com/#business",
+      "name": "Classic Remodeling, Inc.",
+      "url": "https://classicremodelinginc.com/",
+      "telephone": "888-371-1720",
+      "image": "https://classicremodelinginc.com/assets/hero.avif",
+      "logo": "https://classicremodelinginc.com/assets/logo.png",
+      "areaServed": [{
+          "@type": "City",
+          "name": "City Name"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "County/Region"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Street Address",
+        "addressLocality": "City",
+        "addressRegion": "ST",
+        "postalCode": "00000",
+        "addressCountry": "US"
+      }
+    }
+  </script>
+
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =========================
+       TOP BAR (Y.CO-style toggle)
+       ========================= -->
+  <header class="topbar" data-topbar>
+    <div class="container topbar__inner">
+      <a class="logo" href="/" aria-label="Home">
+        <img class="logo__img" src="https://assets.codepen.io/16060153/Classic%20Logo.png" alt="Classic Remodeling" width="40" height="40" decoding="async" />
+        <span class="logo__text">
+          <span class="logo__name">Classic Remodeling</span>
+        </span>
+      </a>
+
+      <div class="topbar__actions">
+        <a class="topbar__phone topbar__phone--icon" href="tel:+18883711720" aria-label="Call (888) 371-1720">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M6.6 10.8c1.5 2.9 3.7 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3c1.2.4 2.6.7 4 .7c.6 0 1 .4 1 1V21c0 .6-.4 1-1 1C10.8 22 2 13.2 2 2c0-.6.4-1 1-1h4.3c.6 0 1 .4 1 1c0 1.4.2 2.7.7 4c.1.4 0 .8-.3 1.1L6.6 10.8z" />
+          </svg>
+        </a>
+
+        <button class="menuBtn" type="button" aria-haspopup="dialog" aria-controls="megaNav" aria-expanded="false" aria-label="Open menu" data-mega-toggle>
+          <span class="menuBtn__label">Menu</span>
+          
+          <span class="menuBtn__icon" aria-hidden="true">
+            <i></i><i></i>
+          </span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================
+       FULLSCREEN MEGA NAV OVERLAY
+       ========================= -->
+  <div class="mega" id="megaNav" role="dialog" aria-modal="true" aria-label="Site menu" hidden data-mega>
+    <div class="mega__backdrop" data-mega-close></div>
+    <div class="mega__panel" role="document">
+      <div class="mega__body">
+        <!-- LEFT: sections -->
+        <nav class="mega__sections" aria-label="Menu sections">
+          <button class="mega__section is-active" type="button" data-mega-tab="decks">Decks</button>
+          <button class="mega__section" type="button" data-mega-tab="roofing">Roofing</button>
+          <button class="mega__section" type="button" data-mega-tab="siding">Siding</button>
+          <button class="mega__section" type="button" data-mega-tab="windows">Windows</button>
+          <button class="mega__section" type="button" data-mega-tab="doors">Doors</button>
+          
+          <button class="mega__section" type="button" data-mega-tab="about">About</button>
+
+          <div class="mega__sectionsFooter">
+            <a class="mega__link" href="#services" data-scroll data-mega-close>Services</a>
+            <a class="mega__link" href="#work" data-scroll data-mega-close>Work</a>
+            <a class="mega__link" href="#reviews" data-scroll data-mega-close>Reviews</a>
+            <a class="mega__link" href="#contact" data-scroll data-mega-close>Contact</a>
+          </div>
+        </nav>
+
+        <!-- RIGHT: panels -->
+        <div class="mega__content" aria-label="Menu content">
+          <!-- Decks -->
+          <section class="mega__tab is-active" data-mega-panel="decks">
+            <h2 class="mega__h">Decks</h2>
+            <div class="mega__grid">
+              <div class="mega__col">
+                <a class="mega__item" href="/services/deck-repair/" data-mega-close>Deck Repair</a>
+                <a class="mega__item" href="/services/deck-rebuild/" data-mega-close>Deck Rebuild</a>
+                <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Get a Deck Quote →</a>
+              </div>
+
+              <aside class="mega__feature">
+                <p class="mega__kicker">Outdoor living</p>
+                <h3 class="mega__fTitle">Safe + Solid</h3>
+                <p class="mega__fText">Replace soft boards and level railings fast.</p>
+                <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Request Quote</a>
+              </aside>
+            </div>
+          </section>
+          
+          
+          <!-- Roofing -->
+          <section class="mega__tab" data-mega-panel="roofing">
+            <h2 class="mega__h">Roofing</h2>
+            <div class="mega__grid">
+              <div class="mega__col">
+                <a class="mega__item" href="/services/roof-replacement/" data-mega-close>Roof Replacement</a>
+                <a class="mega__item" href="/services/roof-repair/" data-mega-close>Roof Repair</a>
+                <a class="mega__item" href="/services/storm-damage/" data-mega-close>Storm Damage</a>
+                <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Get a Roofing Quote →</a>
+              </div>
+
+              <aside class="mega__feature">
+                <p class="mega__kicker">Featured</p>
+                <h3 class="mega__fTitle">Free Roof Inspection</h3>
+                <p class="mega__fText">Clear scope, photos, and a written estimate.</p>
+                <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Request Quote</a>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Siding -->
+          <section class="mega__tab" data-mega-panel="siding">
+            <h2 class="mega__h">Siding</h2>
+            <div class="mega__grid">
+              <div class="mega__col">
+                <a class="mega__item" href="/services/siding-installation/" data-mega-close>New Siding</a>
+                <a class="mega__item" href="/services/siding-repair/" data-mega-close>Siding Repair</a>
+                <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Request Quote</a>
+              </div>
+
+              <aside class="mega__feature">
+                <p class="mega__kicker">Popular</p>
+                <h3 class="mega__fTitle">Curb Appeal Upgrade</h3>
+                <p class="mega__fText">Siding + trim for a clean exterior refresh.</p>
+                <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Get a Quote</a>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Windows -->
+          <section class="mega__tab" data-mega-panel="windows">
+            <h2 class="mega__h">Windows</h2>
+            <div class="mega__grid">
+              <div class="mega__col">
+                <a class="mega__item" href="/services/window-replacement/" data-mega-close>Window Replacement</a>
+                <a class="mega__item" href="/services/energy-upgrades/" data-mega-close>Energy Upgrades</a>
+                <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Get a Quote</a>
+              </div>
+
+              <aside class="mega__feature">
+                <p class="mega__kicker">Comfort</p>
+                <h3 class="mega__fTitle">Lower Drafts, Lower Bills</h3>
+                <p class="mega__fText">Proper flashing & sealing on every install.</p>
+                <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Get a Quote</a>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Doors -->
+          <section class="mega__tab" data-mega-panel="doors">
+            <h2 class="mega__h">Doors</h2>
+            <div class="mega__grid">
+              <div class="mega__col">
+                <a class="mega__item" href="/services/entry-doors/" data-mega-close>Entry Doors</a>
+                <a class="mega__item" href="/services/sliding-doors/" data-mega-close>Sliding Doors</a>
+                <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Get a Quote</a>
+              </div>
+
+              <aside class="mega__feature">
+                <p class="mega__kicker">Security</p>
+                <h3 class="mega__fTitle">Better Seal, Better Lockup</h3>
+                <p class="mega__fText">Upgrade your entry with modern fit & hardware.</p>
+                <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Get a Quote</a>
+              </aside>
+            </div>
+          </section>
+
+          
+
+          <!-- About -->
+          <section class="mega__tab" data-mega-panel="about">
+            <h2 class="mega__h">About</h2>
+            <div class="mega__grid">
+              <div class="mega__col">
+                <a class="mega__item" href="/about/" data-mega-close>Company</a>
+                <a class="mega__item" href="/service-area/" data-mega-close>Service Area</a>
+                <a class="mega__item" href="/reviews/" data-mega-close>Reviews</a>
+                <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Contact →</a>
+              </div>
+
+              <aside class="mega__feature">
+                <p class="mega__kicker">Fast response</p>
+                <h3 class="mega__fTitle">Let’s talk</h3>
+                <p class="mega__fText">We’ll send a clear written estimate.</p>
+                <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Get a Quote</a>
+              </aside>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="mega__bottom">
+        <div class="mega__quick">
+          <span class="mega__muted">Quick links:</span>
+          <a href="/financing/" data-mega-close>Financing</a>
+          <a href="/warranty/" data-mega-close>Warranty</a>
+          <a href="/privacy.html" data-mega-close>Privacy</a>
+        </div>
+
+        <div class="mega__enquire">
+          <span class="mega__muted">Need help now?</span>
+          <a class="btnMini btnMini--primary" href="tel:+10000000000" data-phone>Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       PAGE CONTENT
+       ========================= -->
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__media" aria-hidden="true">
+        <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="/assets/hero.jpg">
+          <source src="https://assets.codepen.io/16060153/0118.mov" type="video/webm" />
+        </video>
+      </div>
+
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow" data-reveal>Exterior remodeling, We turn houses into homes.</p>
+          <h1 class="h1" data-reveal>
+            Family Owned and Operated
+            <!--             Roofs, siding, decks, windows, doors, porches installation and repair — built to last. -->
+          </h1>
+          <p class="lead" data-reveal>
+            Clear scope. Fast scheduling. Warranty-backed work. No pressure — just a quote you can trust.
+          </p>
+
+          <div class="hero__actions" data-reveal>
+            <!-- <a class="btn btn--primary" href="#contact" data-scroll>Get a Free Quote</a> this scrolls to the Get a Free Quote Page -->
+            <a class="btn btn--primary" href="quote.html">Get a Free Quote</a>
+            <a class="btn btn--ghost" href="tel:+10000000000" data-phone>Call Now</a>
+          </div>
+
+          <div class="hero__proof" data-reveal>
+            <div class="proof">
+              <span class="proof__kicker">Rating</span>
+              <span class="proof__value">4.8★</span>
+              <span class="proof__meta">200+ reviews</span>
+            </div>
+            <div class="proof">
+              <span class="proof__kicker">Experience</span>
+              <span class="proof__value">25+ yrs</span>
+              <span class="proof__meta">local projects</span>
+            </div>
+            <div class="proof">
+              <span class="proof__kicker">Warranty</span>
+              <span class="proof__value">Included</span>
+              <span class="proof__meta">labor + materials</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero__card" aria-label="Quick quote form" data-reveal>
+          <h2 class="h3">Request a quote</h2>
+          <p class="muted">We’ll respond within 1 business day.</p>
+
+          <form class="form" id="quoteForm" novalidate>
+            <!-- Honeypot -->
+            <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <!-- Name (First / Last) -->
+            <div class="form__row">
+              <label class="label">
+                Name <span style="color:#ffb4b4">*</span>
+              </label>
+
+              <div class="form__grid2">
+                <div>
+                  <input class="input" id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="First" required minlength="2" />
+                  <p class="error" data-error-for="firstName"></p>
+                </div>
+
+                <div>
+                  <input class="input" id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Last" required minlength="2" />
+                  <p class="error" data-error-for="lastName"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form__row">
+              <label class="label" for="email">
+                Email <span style="color:#ffb4b4">*</span>
+              </label>
+              <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
+              <p class="error" data-error-for="email"></p>
+            </div>
+
+            <!-- Phone -->
+            <div class="form__row">
+              <label class="label" for="phone">
+                Phone <span style="color:#ffb4b4">*</span>
+              </label>
+              <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(###) ###-####" required />
+              <p class="error" data-error-for="phone"></p>
+            </div>
+
+            <!-- ZIP -->
+            <div class="form__row">
+              <label class="label" for="zip">
+                ZIP <span style="color:#ffb4b4">*</span>
+              </label>
+              <input class="input" id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="#####" required minlength="5" maxlength="10" />
+              <p class="error" data-error-for="zip"></p>
+            </div>
+
+            <!-- Services -->
+            <div class="form__row">
+              <label class="label">
+                Services needed <span style="color:#ffb4b4">*</span>
+              </label>
+        
+              <div class="svc-grid svc-grid--dark">
+                <label class="svc svc--dark">
+                  <input type="checkbox" name="services[]" value="Decks" />
+                  <span>Decks</span>
+                </label>
+                
+                <label class="svc svc--dark">
+                  <input type="checkbox" name="services[]" value="Roofing" />
+                  <span>Roofing</span>
+                </label>
+
+                <label class="svc svc--dark">
+                  <input type="checkbox" name="services[]" value="Siding" />
+                  <span>Siding</span>
+                </label>
+
+                <label class="svc svc--dark">
+                  <input type="checkbox" name="services[]" value="Windows" />
+                  <span>Windows</span>
+                </label>
+
+                <label class="svc svc--dark">
+                  <input type="checkbox" name="services[]" value="Doors" />
+                  <span>Doors</span>
+                </label>
+
+                <label class="svc svc--dark">
+                  <input type="checkbox" name="services[]" value="Gutters" />
+                  <span>Gutters</span>
+                </label>
+              </div>
+
+              <div class="svc-other">
+                <label class="svc svc--dark">
+                  <input type="checkbox" data-svc-other-chk />
+                  <span>Other</span>
+                </label>
+
+                <input class="svc-other__input svc-other__input--dark" name="service_other" type="text" placeholder="Other (optional)" disabled data-svc-other-text />
+              </div>
+
+              <p class="error" data-error-for="services"></p>
+            </div>
+
+            <!-- Details -->
+            <div class="form__row">
+              <label class="label" for="details">Details (optional)</label>
+              <textarea class="input input--area" id="details" name="details" rows="3" placeholder="Tell us what you need…"></textarea>
+            </div>
+
+            <button class="btn btn--primary btn--full" type="submit">Get My Quote</button>
+            <p class="fineprint">By submitting, you agree to be contacted about your project. No spam.</p>
+            <div class="form__status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Value strip -->
+    <section class="strip" aria-label="Company assurances">
+      <div class="container strip__inner">
+        <div class="strip__item">Licensed & insured</div>
+        <div class="strip__dot" aria-hidden="true"></div>
+        <div class="strip__item">Clear written estimates</div>
+        <div class="strip__dot" aria-hidden="true"></div>
+        <div class="strip__item">Clean job sites</div>
+        <div class="strip__dot" aria-hidden="true"></div>
+        <div class="strip__item">Warranty-backed installs</div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <header class="section__head">
+          <h2 class="h2" data-reveal>Our services</h2>
+          <p class="lead lead--small" data-reveal>
+            Pick the service — we’ll handle the scope, materials, permits, and installation.
+          </p>
+        </header>
+
+        <div class="grid grid--3" data-reveal>
+          
+          <a class="svcCard" href="/quote.html?service=Decks">
+            <img class="svcCard__img" src="https://assets.codepen.io/16060153/deck%3F.jpg" alt="Repairs & rebuilds, railings." loading="lazy">
+            <span class="svcCard__shade" aria-hidden="true"></span>
+            <span class="svcCard__title">Decks</span>
+            <span class="svcCard__desc">Repairs & rebuilds, railings.</span>
+            <span class="card__link">Get a deck quote →</span>
+          </a>
+          
+          <a class="svcCard" href="/quote.html?service=Roofing">
+            <img class="svcCard__img" src="https://assets.codepen.io/16060153/Screenshot%202026-01-18%20at%207.56.41%E2%80%AFPM.png" alt="Replacement, repairs, storm damage." loading="lazy">
+            <span class="svcCard__shade" aria-hidden="true"></span>
+            <span class="svcCard__title">Roofing</span>
+            <span class="svcCard__desc">Replacement, repairs, storm damage.</span>
+            <span class="card__link">Get a roof quote →</span>
+          </a>
+          
+          <a class="svcCard" href="/quote.html?service=Siding">
+            <img class="svcCard__img" src="https://assets.codepen.io/16060153/Screenshot%202026-01-18%20at%207.01.00%E2%80%AFPM.png" alt="Vinyl, fiber cement, trim wrap." loading="lazy">
+            <span class="svcCard__shade" aria-hidden="true"></span>
+            <span class="svcCard__title">Siding</span>
+            <span class="svcCard__desc">Vinyl, fiber cement, trim wrap.</span>
+            <span class="card__link">Get a siding quote →</span>
+          </a>
+
+          <a class="svcCard" href="/quote.html?service=Windows">
+            <img class="svcCard__img" src="https://assets.codepen.io/16060153/win.png" alt="Energy upgrades and replacements." loading="lazy">
+            <span class="svcCard__shade" aria-hidden="true"></span>
+            <span class="svcCard__title">Windows</span>
+            <span class="svcCard__desc">Energy upgrades and replacements.</span>
+            <span class="card__link">Get a window quote →</span>
+          </a>
+          
+          
+          <a class="svcCard" href="/quote.html?service=Porches/Porticos">
+            <img class="svcCard__img" src="https://assets.codepen.io/16060153/Screenshot%202026-01-18%20at%208.20.26%E2%80%AFPM.png" alt="Replacement, repairs, storm damage." loading="lazy">
+            <span class="svcCard__shade" aria-hidden="true"></span>
+            <span class="svcCard__title">Porch</span>
+            <span class="svcCard__desc">Replacement, repairs, storm damage.</span>
+            <span class="card__link">Get a porch quote →</span>
+          </a>
+                
+          <a class="svcCard" href="/quote.html?service=Doors">
+            <img class="svcCard__img" src="https://assets.codepen.io/16060153/door.webp" alt="Entry, sliding, storm doors." loading="lazy">
+            <span class="svcCard__shade" aria-hidden="true"></span>
+            <span class="svcCard__title">Doors</span>
+            <span class="svcCard__desc">Entry, sliding, storm doors.</span>
+            <span class="card__link">Get a door quote →</span>
+          </a>
+
+<!--           <a class="svcCard" href="/quote.html?service=Gutters">
+            <img class="svcCard__img" src="/assets/services/gutter.jpg" alt="Seamless gutters and guards." loading="lazy">
+            <span class="svcCard__shade" aria-hidden="true"></span>
+            <span class="svcCard__title">Gutter</span>
+            <span class="svcCard__desc">Seamless gutters and guards.</span>
+            <span class="card__link">Get a gutter quote →</span>
+          </a> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="section" id="work">
+      <div class="container">
+        <header class="section__head">
+          <h2 class="h2" data-reveal>Recent work</h2>
+          <p class="lead lead--small" data-reveal>Replace these with your own optimized images.</p>
+        </header>
+
+        <div class="gallery" data-reveal>
+          <figure class="shot">
+            <img src="assets/work-1.webp" alt="Roof replacement project" width="800" height="600" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="shot">
+            <img src="assets/work-2.webp" alt="Siding installation project" width="800" height="600" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="shot">
+            <img src="assets/work-3.webp" alt="Window replacement project" width="800" height="600" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="shot">
+            <img src="assets/work-4.webp" alt="Deck rebuild project" width="800" height="600" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+<!--     <section class="section section--alt" id="reviews">
+      <div class="container">
+        <header class="section__head">
+          <h2 class="h2" data-reveal>Homeowners trust us</h2>
+          <p class="lead lead--small" data-reveal>Swap in real snippets (keep them short).</p>
+        </header>
+
+        <div class="grid grid--3" data-reveal>
+          <article class="quote">
+            <p>“On time, clean, and the roof looks fantastic.”</p>
+            <footer class="quote__by">— A. Homeowner</footer>
+          </article>
+          <article class="quote">
+            <p>“Siding upgrade was smooth from quote to finish.”</p>
+            <footer class="quote__by">— J. Homeowner</footer>
+          </article>
+          <article class="quote">
+            <p>“Windows made a noticeable difference immediately.”</p>
+            <footer class="quote__by">— M. Homeowner</footer>
+          </article>
+        </div>
+      </div>
+    </section> -->
+    
+    <!-- =========================
+     GOOGLE REVIEWS (SEO-friendly HTML)
+     Renders from /data/google-reviews.json (cached server-side)
+========================= -->
+<!-- <section class="section section--alt" id="reviews" aria-labelledby="reviews-title"> -->
+  <section
+  class="reviews"
+  id="reviews"
+  aria-labelledby="reviews-title"
+  data-reviews-src="data/google-reviews.json"
+  data-google-url="https://www.google.com/search?q=Classic+Remodeling+reviews"
+>
+  <div class="reviews-inner">
+    <header class="reviews-head">
+      <div class="reviews-titlewrap">
+        <h2 id="reviews-title">Homeowners trust us</h2>
+        <p class="reviews-sub">
+          Real customer feedback — updated automatically as new reviews come in.
+        </p>
+      </div>
+
+      <div class="reviews-actions">
+        <!-- These get filled by JS once JSON loads -->
+        <div class="reviews-summary" id="reviews-summary" aria-live="polite"></div>
+
+        <a
+          class="btn btn-ghost"
+          id="reviews-google-link"
+          href="#"
+          target="_blank"
+          rel="noopener"
+        >
+          Read all on Google
+        </a>
+      </div>
+    </header>
+
+    <!-- Loading skeleton -->
+    <div class="reviews-grid reviews-skeleton" id="reviews-skeleton" aria-hidden="true">
+      <article class="review-card sk"></article>
+      <article class="review-card sk"></article>
+      <article class="review-card sk"></article>
+    </div>
+
+    <!-- Real cards render here -->
+    <div class="reviews-grid" id="reviews-grid" hidden></div>
+
+    <!-- Error state -->
+    <div class="reviews-error" id="reviews-error" hidden>
+      <p><strong>Reviews are temporarily unavailable.</strong></p>
+      <p>
+        Please check back shortly or view them directly on Google.
+      </p>
+      <a class="btn btn-primary" id="reviews-google-link-2" href="#" target="_blank" rel="noopener">
+        View on Google
+      </a>
+    </div>
+  </div>
+</section>
+
+
+    <!-- CTA -->
+    <section class="section section--ctaCenter">
+      <div class="container">
+        <div class="cta-center" data-reveal>
+          <h2 class="cta-title">Ready for a quote?</h2>
+          <p class="cta-sub">Call now or request a quote — we respond within 1 business day.</p>
+
+          <div class="cta-actions">
+            <a class="btn btn--primary" href="quote.html">Get a Free Quote</a>
+            <a class="btn btn--ghost" href="tel:+18883711720">Call Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Brand / blurb -->
+          <div class="footer-brand">
+            <a class="footer-logo" href="index.html" aria-label="Classic Remodeling home">
+              <span class="footer-mark" aria-hidden="true"></span>
+              <span class="footer-logoText">
+                <span class="footer-name">Classic Remodeling</span>
+                <span class="footer-tag">Exterior Remodeling • Maryland</span>
+              </span>
+            </a>
+
+            <p class="footer-blurb">
+              Family-owned and operated, from our family to yours.
+              Experienced in the industry since 1997, with 50+ years of combined experience
+            </p>
+
+            <div class="footer-social" aria-label="Social links">
+              <a class="soc" href="https://www.facebook.com/ClassicRemodelingInc" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" class="soc-ic" aria-hidden="true">
+                  <path fill="currentColor" d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6h1.5V4.8c-.3 0-1.4-.1-2.7-.1-2.7 0-4.6 1.6-4.6 4.6V11H7v3h2.3v8h4.2z" />
+                </svg>
+              </a>
+
+              <a class="soc" href="https://www.instagram.com/classicremodelinginc/" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" class="soc-ic" aria-hidden="true">
+                  <path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 4.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2zM17.7 6.1a.9.9 0 1 1-.9.9.9.9 0 0 1 .9-.9z" />
+                </svg>
+              </a>
+
+              <a class="soc" href="https://x.com/_ClassicRemodel" target="_blank" rel="noopener" aria-label="X">
+                <svg viewBox="0 0 24 24" class="soc-ic" aria-hidden="true">
+                  <path fill="currentColor" d="M18.2 2H21l-6.7 7.7L22 22h-6.2l-4.8-6.3L5.6 22H3l7.2-8.3L2 2h6.4l4.3 5.7L18.2 2zm-1.1 18h1.5L7 3.9H5.4L17.1 20z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div class="footer-col">
+            <h3 class="footer-h">Contact</h3>
+            <ul class="footer-list">
+              <li><a class="footer-link" href="tel:+18883711720">(888) 371-1720</a></li>
+              <li><a class="footer-link" href="mailto:info@classicremodelinginc.com">info@classicremodelinginc.com</a></li>
+              <li class="footer-text">Corporate Office: 3211 B Corporate Court Ellicott City, MD 21042</li>
+              <!--               <li class="footer-text">Administrative Office: 2095 Global Court, Sarasota, FL 34240</li> -->
+              <li class="footer-pill">MHIC #51277</li>
+            </ul>
+          </div>
+
+          <!-- Quick links -->
+          <div class="footer-col">
+            <h3 class="footer-h">Quick Links</h3>
+            <ul class="footer-list">
+              <li><a class="footer-link" href="index.html">Home</a></li>
+              <li><a class="footer-link" href="services.html">Services</a></li>
+              <li><a class="footer-link" href="work.html">Our Work</a></li>
+              <li><a class="footer-link" href="reviews.html">Reviews</a></li>
+              <li><a class="footer-link" href="reviews.html">Resources</a></li>
+              <li><a class="footer-link" href="financing.html">Financing</a></li>
+              <li><a class="footer-link" href="reviews.html">Comunity Outreach</a></li>
+              <li><a class="footer-link" href="reviews.html">About</a></li>
+              <li><a class="footer-link" href="reviews.html">Contact</a></li>
+              <li><a class="footer-link" href="quote.html">Get a Free Quote</a></li>
+            </ul>
+          </div>
+
+          <!-- Areas -->
+          <div class="footer-col">
+            <h3 class="footer-h">We service central Maryland</h3>
+            <ul class="area-list" aria-label="Service areas">
+              <li>Howard</li>
+              <li>Montgomery</li>
+              <li>Carroll</li>
+              <li>Frederick</li>
+              <li>Baltimore</li>
+              <li>Harford</li>
+              <li>Anne Arundel</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-bottom-left">
+            <span>© <span id="year"></span> Classic Remodeling, Inc.</span>
+            <span class="footer-dot" aria-hidden="true"></span>
+            <a class="footer-mini" href="privacy.html">Privacy</a>
+            <span class="footer-dot" aria-hidden="true"></span>
+            <a class="footer-mini" href="terms.html">Terms</a>
+          </div>
+
+          <a class="footer-cta" href="quote.html">Get a Free Quote</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script src="/js/reviews.js"></script>
+  <script src="main.js" defer></script>
+</body>
+
+</html>

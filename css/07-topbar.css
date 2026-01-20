@@ -1,0 +1,150 @@
+/* =========================================================
+7) TOP BAR (sticky header)
+========================================================= */
+:root {
+  --topbar-h: 22px; /* adjust if needed */
+}
+
+.topbar {
+  /* Keep header available; if you already hide it on scroll, override while menu is open  */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 97%;
+  z-index: 1500;
+}
+
+
+/* When menu is open, lock topbar in place */
+body.is-megaOpen .topbar,
+html.is-megaOpen .topbar {
+  position: fixed; /* prevents sticky recalcs/jumps */
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  transform: none !important; /* defeats hide-on-scroll translate */
+  transition: none !important; /* defeats slide animations */
+
+/*  background of the top bar when menu is open  */
+  background: rgba(7, 10, 16, 1); 
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 3px 3px;
+  width: 100%;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: left;
+  gap: 12px;
+}
+
+
+/*
+*
+* goal of this block is to make the header bar disappear when scroll down and reappear when scroll up *
+*
+*/
+/* goal of this block is to make the header bar disappear when scroll down and reappear when scroll up */
+/* Minimal mode (scrolling down) */
+.topbar.is-minimal {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+}
+
+/* Hide logo + name in minimal mode */
+.topbar.is-minimal .logo {
+  opacity: 180ms ease 140ms;
+  visibility: hidden;
+  pointer-events: none;
+  transform: 180ms ease 140ms;
+  transition: opacity 180ms ease, transform 180ms ease,
+    visibility 0s linear 380ms;
+}
+
+/* Keep actions visible, optionally tighten spacing */
+.topbar.is-minimal .topbar__inner {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .topbar,
+  .topbar.is-minimal .logo {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Make sure inner wrappers aren't adding a background */
+.topbar__inner,
+.topbar__inner *{
+  background: transparent;
+}
+
+
+.topbar::before,
+.topbar::after,
+.topbar__inner{
+  background: transparent !important;
+}
+
+/*
+*
+* goal of this block is to make the header bar disappear when scroll down and reappear when scroll up *
+*
+*/
+
+/* Logo wrapper */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: var(--text);
+  text-decoration: none;
+  
+  margin-right: auto;
+}
+
+/* If using an image logo */
+.logo__img {
+  width: 120px;
+  height: 90px;
+  object-fit: contain;
+  display: block;
+}
+
+.logo__text {
+  display: grid;
+  line-height: 1.1;
+}
+
+.logo__name {
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.logo__tag {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Hide logo + name */
+.topbar.is-minimal .logo {
+  transform: translateY(-820%);
+  opacity: 30%;
+  pointer-events: none;
+}
+
+
+
+

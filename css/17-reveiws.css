@@ -1,0 +1,397 @@
+/* =========================
+   GOOGLE REVIEWS SECTION
+   - Uses your brand vars if present:
+     --brand-red, --brand-gold, --brand-black, --brand-white
+========================= */
+
+:root {
+  --brand-red: var(--brand-red, #b31e23);
+  --brand-gold: var(--brand-gold, #e8c36a);
+  --brand-black: var(--brand-black, #0b0f16);
+  --brand-white: var(--brand-white, #ffffff);
+
+  --rv-bg: rgba(255, 255, 255, 0.04);
+  --rv-card: rgba(255, 255, 255, 0.06);
+  --rv-border: rgba(255, 255, 255, 0.10);
+  --rv-text: rgba(255, 255, 255, 0.92);
+  --rv-muted: rgba(255, 255, 255, 0.68);
+  --rv-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  --rv-radius: 18px;
+}
+
+.reviews {
+  padding: 54px 0;
+  background: radial-gradient(900px 360px at 20% 0%, rgba(232, 195, 106, 0.12), transparent 70%),
+              radial-gradient(900px 360px at 90% 10%, rgba(138, 211, 255, 0.08), transparent 70%),
+              rgba(7, 10, 16, 0.92);
+  border-top: 1px solid var(--rv-border);
+}
+
+.reviews-inner {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.reviews-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.reviews h2 {
+  font-size: clamp(1.4rem, 2.2vw, 2.0rem);
+  line-height: 1.2;
+  color: var(--rv-text);
+  margin: 0;
+}
+
+.reviews-sub {
+  margin: 8px 0 0;
+  color: var(--rv-muted);
+  max-width: 56ch;
+}
+
+.reviews-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.reviews-summary {
+  color: var(--rv-muted);
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--rv-border);
+  border-radius: 999px;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.review-card {
+  position: relative;
+  background: var(--rv-card);
+  border: 1px solid var(--rv-border);
+  border-radius: var(--rv-radius);
+  box-shadow: var(--rv-shadow);
+  padding: 16px;
+  overflow: hidden;
+}
+
+.review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.review-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  flex: 0 0 auto;
+}
+
+.review-name {
+  color: var(--rv-text);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+.review-date {
+  color: var(--rv-muted);
+  font-size: 0.9rem;
+}
+
+.review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.review-stars svg {
+  width: 18px;
+  height: 18px;
+}
+
+.review-text {
+  color: var(--rv-text);
+  margin: 10px 0 0;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.review-more {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand-gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.review-more:hover {
+  text-decoration: underline;
+}
+
+.review-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-primary {
+  background: var(--brand-red);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--brand-white);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--rv-text);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.reviews-error {
+  margin-top: 14px;
+  padding: 18px;
+  border-radius: var(--rv-radius);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--rv-text);
+}
+
+.reviews-error p {
+  margin: 6px 0;
+  color: var(--rv-muted);
+}
+
+.reviews-error strong {
+  color: var(--rv-text);
+}
+
+/* Skeleton */
+.reviews-skeleton .review-card.sk {
+  height: 170px;
+  background: linear-gradient(90deg,
+      rgba(255,255,255,0.04),
+      rgba(255,255,255,0.08),
+      rgba(255,255,255,0.04));
+  background-size: 240% 100%;
+  animation: rvShimmer 1.25s infinite linear;
+  border-radius: var(--rv-radius);
+}
+
+@keyframes rvShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+@media (max-width: 980px) {
+  .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+  .reviews-head { align-items: flex-start; flex-direction: column; }
+  .reviews-actions { justify-content: flex-start; }
+}
+
+@media (max-width: 620px) {
+  .reviews-grid { grid-template-columns: 1fr; }
+  .review-name { max-width: 210px; }
+}
+
+
+/* Hard override for sites with global anchor styling */
+.reviews a { color: inherit; }
+.reviews a:visited { color: inherit; }
+
+.reviews .btn,
+.reviews .btn:visited { color: var(--rv-text); }
+
+.reviews .btn-primary,
+.reviews .btn-primary:visited { color: var(--brand-white) !important; }
+
+.reviews .rv-gold { color: var(--brand-gold); font-weight: 800; }
+
+
+/* =========================================
+   HARD OVERRIDE — Reviews section (scoped)
+   Paste at BOTTOM of your main CSS
+========================================= */
+
+#reviews {
+  padding: 56px 0;
+}
+
+#reviews .reviews-inner {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+#reviews .reviews-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+#reviews .reviews-titlewrap h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.15;
+}
+
+#reviews .reviews-sub {
+  margin: 10px 0 0;
+  opacity: 0.78;
+  max-width: 60ch;
+}
+
+#reviews .reviews-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#reviews .reviews-summary {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+#reviews .rv-gold {
+  color: var(--brand-gold, #e8c36a);
+  font-weight: 900;
+}
+
+/* Grid */
+#reviews .reviews-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Cards */
+#reviews .review-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+#reviews .review-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(800px 240px at 15% 0%,
+      rgba(232,195,106,0.10),
+      transparent 70%);
+  pointer-events: none;
+}
+
+#reviews .review-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+#reviews .review-author {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+
+#reviews .review-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.10);
+  flex: 0 0 auto;
+}
+
+#reviews .review-name {
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+#reviews .review-date {
+  opacity: 0.72;
+  font-size: 0.95rem;
+  margin-top: 2px;
+}
+
+#reviews .review-stars {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align

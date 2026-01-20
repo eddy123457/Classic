@@ -1,0 +1,19 @@
+/* =========================================================
+4) ACCESSIBILITY: SKIP LINK
+========================================================= */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+
+  background: #fff;
+  color: #000;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.skip-link:focus {
+  left: 10px;
+  top: 10px;
+}
+

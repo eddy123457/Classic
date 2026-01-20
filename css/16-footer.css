@@ -1,0 +1,272 @@
+/* =========================================================
+FOOTER (clean, minimal, y.co-ish)
+========================================================= */
+/* Footer wrapper */
+.site-footer {
+  padding: 36px 0 22px;
+  background: radial-gradient(
+  900px 360px at 20% 0%,
+  rgba(232, 195, 106, 0.12),
+  transparent 70%
+  ),
+  radial-gradient(
+  900px 360px at 90% 10%,
+  rgba(138, 211, 255, 0.08),
+  transparent 70%
+  ),
+  rgba(7, 10, 16, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+}
+
+/* Main footer grid container */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+.footer-brand {
+  padding-right: 6px;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.92);
+}
+.footer-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(
+  140deg,
+  rgba(232, 195, 106, 0.95),
+  rgba(138, 211, 255, 0.72)
+  );
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+.footer-logoText {
+  display: grid;
+  line-height: 1.1;
+}
+.footer-name {
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+.footer-tag {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.footer-blurb {
+  margin: 10px 0 12px;
+  color: rgba(255, 255, 255, 0.68);
+  max-width: 46ch;
+  font-size: 14px;
+}
+
+/* Column headings + links */
+.footer-col {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.footer-h {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(232, 195, 106, 0.92);
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  font-weight: 650;
+}
+.footer-link:hover {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.footer-text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer-pill {
+  display: inline-flex;
+  width: fit-content;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.86);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* Social icons (simple, not bubbly) */
+.footer-social {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.soc {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-color 180ms ease;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.05);
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease,
+}
+.soc:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(232, 195, 106, 0.25);
+}
+
+.soc-ic {
+  width: 18px;
+  height: 18px;
+}
+
+/* Bottom row (copyright + privacy/terms + CTA) */
+.footer-bottom {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 13px;
+}
+
+.footer-bottom-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-mini {
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: none;
+  font-weight: 700;
+}
+.footer-mini:hover {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Clean CTA button */
+.footer-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #111;
+  background: linear-gradient(
+  140deg,
+  rgba(232, 195, 106, 0.98),
+  rgba(232, 195, 106, 0.78)
+  );
+}
+.footer-cta:hover {
+  filter: brightness(1.03);
+}
+
+/* =========================================================
+AREAS LIST (footer)
+Keep simple: no borders, no “bubble cards”.
+========================================================= */
+.area-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+
+.area-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 650;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+/* Small gold check (no pill background) */
+.area-list li::before {
+  content: "✓";
+  width: 16px;
+  height: 16px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 6px;
+  background: rgba(232, 195, 106, 0.14);
+  color: rgba(232, 195, 106, 0.95);
+  font-weight: 900;
+  font-size: 11px;
+  flex: 0 0 16px;
+}
+
+/* =========================================================
+Responsive
+========================================================= */
+@media (max-width: 980px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footer-cta {
+    width: 100%;
+  }
+  .area-list {
+    grid-template-columns: 1fr;
+  }
+}

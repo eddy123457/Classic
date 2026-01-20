@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Get a Free Quote | Classic Remodeling, Inc</title>
+  <meta name="description" content="Request a free quote for roofing, siding, windows, doors, decks, and exterior remodeling." />
+  <link rel="stylesheet" href="/css/01-reset-globals.css">
+  <link rel="stylesheet" href="/css/02-theme-tokens.css">
+  <link rel="stylesheet" href="/css/03-page-base.css">
+  <link rel="stylesheet" href="/css/04-accessibility.css">
+  <link rel="stylesheet" href="/css/05-typography.css">
+  <link rel="stylesheet" href="/css/06-buttons.css">
+  <link rel="stylesheet" href="/css/07-topbar.css">
+  <link rel="stylesheet" href="/css/08-menu-button.css">
+  <link rel="stylesheet" href="/css/09-mega-menu.css">
+  <link rel="stylesheet" href="/css/10-page-sections.css">
+  <link rel="stylesheet" href="/css/11-quote-page.css">
+  <link rel="stylesheet" href="/css/12-density-overrides.css">
+  <link rel="stylesheet" href="/css/13-multi-service.css">
+  <link rel="stylesheet" href="/css/14-phone-icon.css">
+  <link rel="stylesheet" href="/css/15-mobile-tweaks.css">
+  <link rel="stylesheet" href="/css/16-footer.css">
+</head>
+
+<body class="quote-page">
+  <header class="topbar" data-topbar>
+    <div class="container topbar__inner">
+      <a class="logo" href="/" aria-label="Home">
+        <img class="logo__img" src="https://assets.codepen.io/16060153/Screenshot%202026-01-17%20at%201.28.22%E2%80%AFPM.png?format=auto
+
+" alt="Classic Remodeling" width="40" height="40" decoding="async" /> <span class="logo__text">
+          <span class="logo__name">Classic Remodeling</span>
+        </span>
+      </a>
+
+      <div class="topbar__actions">
+        <a class="topbar__phone" href="tel:+10000000000" data-phone>(000) 000-0000</a>
+
+        <button class="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="megaNav" data-mega-open>
+          <span class="menuBtn__label">Menu</span>
+          <span class="menuBtn__icon" aria-hidden="true">
+            <i></i><i></i>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="quote-shell">
+    <div class="quote-wrap">
+      <div class="quote-card">
+        <div class="quote-head">
+          <h1>Get a Free Quote</h1>
+          <p>Fill this out and we’ll contact you within <strong>1 business day</strong>.</p>
+
+          <div class="quote-badges" aria-label="Trust notes">
+            <span>Licensed & insured</span>
+            <span>Written estimate</span>
+            <span>No spam</span>
+          </div>
+        </div>
+
+        <form id="quotePageForm" class="quote-form" method="POST" action="">
+          <!-- honeypot -->
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="field">
+            <label for="firstName">Name <span class="req">*</span></label>
+
+            <div class="grid-2">
+              <div>
+                <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="First" required>
+                <div class="err" data-qerr="firstName"></div>
+              </div>
+
+              <div>
+                <input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Last" required>
+                <div class="err" data-qerr="lastName"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+            <div class="err" data-qerr="email"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="phone">Phone <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(###) ###-####" required>
+              <div class="err" data-qerr="phone"></div>
+            </div>
+
+            <div class="field">
+              <label for="zip">Zip Code <span class="req">*</span></label>
+              <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="#####" minlength="5" maxlength="10" required>
+              <div class="err" data-qerr="zip"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Services needed <span class="req">*</span></label>
+
+            <div class="svc-grid" role="group" aria-label="Select one or more services">
+              <label class="svc">
+                <input type="checkbox" name="services[]" value="Roofing">
+                <span>Roofing</span>
+              </label>
+
+              <label class="svc">
+                <input type="checkbox" name="services[]" value="Siding">
+                <span>Siding</span>
+              </label>
+
+              <label class="svc">
+                <input type="checkbox" name="services[]" value="Windows">
+                <span>Windows</span>
+              </label>
+
+              <label class="svc">
+                <input type="checkbox" name="services[]" value="Doors">
+                <span>Doors</span>
+              </label>
+
+              <label class="svc">
+                <input type="checkbox" name="services[]" value="Decks">
+                <span>Decks</span>
+              </label>
+
+              <label class="svc">
+                <input type="checkbox" name="services[]" value="Gutters">
+                <span>Gutters</span>
+              </label>
+            </div>
+
+            <div class="svc-other">
+              <label class="svc svc--other">
+                <input type="checkbox" id="svcOtherChk" name="services[]" value="Other">
+                <span>Other</span>
+              </label>
+
+              <input id="svcOtherText" class="svc-other__input" name="service_other" type="text" placeholder="Type your service (ex: fascia repair, soffit, painting, etc.)" disabled />
+            </div>
+
+            <div class="err" data-qerr="services"></div>
+          </div>
+
+          <div class="field">
+            <label for="message">How can we help?</label>
+            <textarea id="message" name="message" rows="4" placeholder="Example: roof replacement after storm, siding upgrade, new windows, etc."></textarea>
+          </div>
+
+          <button class="quote-btn" type="submit">GET A FREE QUOTE</button>
+
+          <p class="quote-fine">
+            By submitting, you agree to be contacted about your project. We don’t sell your info.
+          </p>
+
+          <div class="quote-status" id="qStatus" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+
+</html>

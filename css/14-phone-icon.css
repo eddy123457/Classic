@@ -1,0 +1,50 @@
+/* =========================================================
+PHONE ICON (ALWAYS VISIBLE)
+========================================================= */
+
+/* Phone button (text version) */
+.topbar__phone {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 65px;
+  border-radius: 999px;
+
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.topbar__phone:hover {
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.07);
+}
+.topbar__phone--icon {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.92);
+  flex-shrink: 0;
+}
+
+.topbar__phone--icon:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.topbar__phone--icon:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(232, 195, 106, 0.18);
+  border-color: rgba(232, 195, 106, 0.55);
+}
+

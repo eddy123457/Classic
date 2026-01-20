@@ -1,0 +1,26 @@
+{
+  "place_name": "Classic Remodeling",
+  "place_id": "YOUR_PLACE_ID",
+  "google_url": "https://www.google.com/search?q=Classic+Remodeling+reviews",
+  "rating": 4.9,
+  "user_ratings_total": 127,
+  "last_fetched": "2026-01-18T12:00:00Z",
+  "reviews": [
+    {
+      "author_name": "Jordan T.",
+      "profile_photo_url": "",
+      "rating": 5,
+      "time": "2026-01-10T00:00:00Z",
+      "text": "Great communication, clean crew, and the project finished on schedule. Would hire again.",
+      "google_review_url": "https://www.google.com/search?q=Classic+Remodeling+reviews"
+    },
+    {
+      "author_name": "Sam R.",
+      "profile_photo_url": "",
+      "rating": 5,
+      "time": "2025-12-22T00:00:00Z",
+      "text": "They handled our kitchen update smoothly and kept us in the loop the entire time.",
+      "google_review_url": "https://www.google.com/search?q=Classic+Remodeling+reviews"
+    }
+  ]
+}

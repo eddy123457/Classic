@@ -1,0 +1,345 @@
+/* =========================================================
+9) MEGA MENU SHELL (overlay + backdrop)
+========================================================= */
+
+/* Overlay wrapper */
+.mega{
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+
+  display: grid;
+  place-items: stretch;
+
+  /* hidden state: no clicks */
+  pointer-events: none;
+}
+
+/* Hide via the hidden attribute (your JS controls this) */
+.mega[hidden]{
+  display: none !important;
+}
+
+/* When open, allow interaction */
+body.is-megaOpen .mega{
+  pointer-events: auto;
+}
+
+
+/* Optional: click-to-close backdrop (if you add this element back) */
+/* .mega__backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 0;
+  pointer-events: auto;
+} */
+
+/* =========================================================
+MEGA MENU (panel + tabs)
+- right side slide-in panel
+- left = sections, right = content
+========================================================= */
+
+/* ---------- Mega panel shell ---------- */
+.mega__panel {
+/* top: var(--topbar-h); so the menu does not go over the header   */
+  top: var(--topbar-h);
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100dvh;
+
+  /* glassy dark */
+  background: rgba(7, 10, 16, 0.92);
+  backdrop-filter: blur(14px);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+
+  /* layout: top / body / bottom */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+
+  /* allow child scrollers to work */
+  min-height: 0;
+
+  /* Push panel content below the header */
+  padding-top: var(--topbar-h, 72px);
+  
+  pointer-events: auto;
+}
+
+/* If you have decorative pseudo-elements, never let them eat clicks */
+.mega__panel::before,
+.mega__panel::after{
+  pointer-events: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .mega__panel{
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+
+
+/* ---------- Mega top bar ---------- */
+.mega__top{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.mega__brand{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.mega__topActions{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mega__close,
+.btnMini{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.05);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.mega__close{ width: 42px; height: 42px; }
+
+.btnMini{
+  padding: 10px 12px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.mega__close:hover,
+.btnMini:hover{
+  background: rgba(255,255,255,.08);
+}
+
+.btnMini--primary{
+  background: linear-gradient(140deg, rgba(232,195,106,.98), rgba(232,195,106,.78));
+  border-color: rgba(232,195,106,.3);
+  color: #111;
+}
+
+/* ---------- Mega body ---------- */
+.mega__body{
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 0;
+}
+
+/* Left column */
+/* .mega__sections{
+  padding: 16px 10px;
+  border-right: 1px solid rgba(255,255,255,.1);
+
+  overflow: auto;
+  min-height: 0;
+
+  position: relative;
+  z-index: 2; 
+} */
+
+.mega__sections{
+  position: relative;
+  z-index: 20;
+  isolation: isolate;           /* prevents weird stacking bleed */
+  pointer-events: auto;
+}
+
+/* If you (or a framework) added fade/overlay pseudo-elements, they must NOT eat clicks */
+.mega__sections::before,
+.mega__sections::after,
+.mega__body::before,
+.mega__body::after{
+  pointer-events: none !important;
+}
+
+.mega__section{
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+
+  color: rgba(255,255,255,.82);
+  font-weight: 850;
+  font-size: 16px;
+  cursor: pointer;
+
+  position: relative;
+  z-index: 30 !important;
+  pointer-events: auto !important;
+}
+
+
+
+
+
+.mega__section:hover{
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.92);
+}
+
+.mega__section.is-active{
+  background: rgba(255,255,255,.06);
+  border-color: rgba(232,195,106,.24);
+  color: rgba(255,255,255,.95);
+}
+
+/* If your section label has inner spans/icons, make sure they don't block the button */
+.mega__section *{
+  pointer-events: none;         /* click goes to the button itself */
+}
+
+/* Left column footer */
+.mega__sectionsFooter{
+  margin-top: 16px;
+  padding: 10px 14px;
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.mega__link{
+  color: rgba(255,255,255,.72);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+.mega__link:hover{ color: rgba(255,255,255,.92); }
+
+/* Right column */
+.mega__content{
+  padding: 18px;
+  overflow: auto;
+  min-height: 0;
+}
+
+/* tabs */
+.mega__tab{ display: none; }
+.mega__tab.is-active{ display: block; }
+
+/* ---------- Tab inner layout ---------- */
+.mega__h{
+  margin: 0 0 12px;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+.mega__grid{
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 14px;
+  align-items: start;
+}
+
+.mega__col{
+  display: grid;
+  gap: 8px;
+}
+
+.mega__item{
+  display: block;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.05);
+  color: rgba(255,255,255,.9);
+  text-decoration: none;
+  font-weight: 750;
+}
+
+.mega__item:hover{
+  background: rgba(255,255,255,.08);
+  border-color: rgba(232,195,106,.22);
+}
+
+.mega__item--all{
+  background: rgba(232,195,106,.1);
+  border-color: rgba(232,195,106,.2);
+  color: rgba(232,195,106,.95);
+}
+
+.mega__feature{
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    radial-gradient(700px 300px at 25% 0%, rgba(232,195,106,.12), transparent 70%),
+    rgba(255,255,255,.05);
+}
+
+.mega__kicker{
+  margin: 0 0 8px;
+  color: rgba(232,195,106,.95);
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.mega__fTitle{ margin: 0 0 6px; font-size: 18px; }
+.mega__fText{ margin: 0 0 12px; color: rgba(255,255,255,.72); font-size: 14px; }
+
+/* ---------- Mega bottom bar ---------- */
+.mega__bottom{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 14px 18px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.mega__quick{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.mega__quick a{
+  color: rgba(255,255,255,.74);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+}
+.mega__quick a:hover{ color: rgba(255,255,255,.92); }
+
+.mega__enquire{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mega__muted{
+  color: rgba(255,255,255,.62);
+  font-size: 13px;
+  font-weight: 700;
+}

@@ -1,0 +1,217 @@
+/* =========================================================
+QUOTE PAGE (quote.html)
+Clean + centered card. Minimal “bubble” vibes.
+========================================================= */
+
+/* ---------- Page background + text ---------- */
+.quote-page {
+  min-height: 100vh;
+  background: #070a10; /* simple + fast */
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Optional: subtle glow (NOT bubbles). Remove if you want totally flat. */
+.quote-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+  900px 520px at 18% 0%,
+  rgba(232, 195, 106, 0.12),
+  transparent 60%
+  ),
+  radial-gradient(
+  900px 520px at 88% 10%,
+  rgba(138, 211, 255, 0.08),
+  transparent 60%
+  );
+  opacity: 0.9;
+}
+
+/* ---------- Layout shell (keeps card centered) ---------- */
+.quote-shell {
+  /* leaves space for sticky header */
+  min-height: calc(100vh - 76px);
+  display: grid;
+  place-items: center;
+  padding: 18px 0 22px;
+}
+
+.quote-wrap {
+  width: min(900px, calc(100% - 32px));
+}
+
+/* ---------- The card ---------- */
+.quote-card {
+  /* quick tweak knobs */
+  --card-pad: 18px;
+  --radius: 18px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+  padding: var(--card-pad);
+  backdrop-filter: blur(10px);
+}
+
+/* ---------- Heading ---------- */
+.quote-head h1 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 2.4vw, 32px);
+  letter-spacing: -0.02em;
+}
+
+.quote-head p {
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* (Optional) “trust badges” – you said you’re over bubbles.
+If you want them gone, delete this whole block + the HTML. */
+.quote-badges {
+  display: none; /* hide badges */
+}
+
+/* ---------- Form layout ---------- */
+.quote-form {
+  display: grid;
+  gap: 10px;
+}
+
+/* First/Last name 2-col */
+.form__grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Generic 2-col blocks (if used) */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Labels */
+.field label {
+  display: block;
+  margin: 0 0 5px;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.req {
+  color: #ff6b6b;
+}
+
+/* Inputs + textarea */
+.quote-form input,
+.quote-form textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.22);
+  color: rgba(255, 255, 255, 0.92);
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.quote-form input {
+  height: 40px;
+}
+
+.quote-form textarea {
+  min-height: 84px; /* tight but usable */
+  resize: none;
+}
+
+.quote-form input::placeholder,
+.quote-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.quote-form input:focus,
+.quote-form textarea:focus {
+  border-color: rgba(232, 195, 106, 0.7);
+  box-shadow: 0 0 0 4px rgba(232, 195, 106, 0.14);
+}
+
+/* Error text */
+.err {
+  min-height: 12px;
+  margin-top: 3px;
+  font-size: 11px;
+  color: #ffb4b4;
+}
+
+/* ---------- CTA button ---------- */
+.quote-btn {
+  width: 100%;
+  border: 1px solid rgba(232, 195, 106, 0.28);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+
+  background: linear-gradient(
+  140deg,
+  rgba(232, 195, 106, 0.98),
+  rgba(232, 195, 106, 0.78)
+  );
+  color: #111;
+  box-shadow: 0 16px 36px rgba(232, 195, 106, 0.12);
+}
+
+.quote-btn:hover {
+  filter: brightness(1.03);
+}
+.quote-btn:active {
+  transform: translateY(1px);
+}
+
+/* Fine print */
+.quote-fine {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .form__grid2,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-card {
+    --card-pad: 14px;
+    --radius: 16px;
+  }
+
+  .quote-form input {
+    height: 38px;
+  }
+  .quote-form textarea {
+    min-height: 74px;
+  }
+}
+
+/* Short screens: allow the CARD to scroll, not the page */
+@media (max-height: 760px) {
+  .quote-shell {
+    place-items: start center;
+  }
+  .quote-card {
+    max-height: calc(100vh - 110px);
+    overflow: auto;
+  }
+}
