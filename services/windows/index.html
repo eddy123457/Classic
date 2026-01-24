@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Window Replacement in {{CITY}}, {{STATE}} | {{BUSINESS_NAME}}</title>
+  <meta name="description" content="Replace drafty windows in {{CITY}}, {{STATE}} with energy-efficient options. {{BUSINESS_NAME}} installs replacement windows with careful sealing, trim work, and clean finishes." />
+  <link rel="canonical" href="{{URL}}/services/windows/" />
+
+  <link rel="preload" as="image" href="/assets/services/windows-hero.avif" fetchpriority="high">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!--#include virtual="/partials/header.html" -->
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="page-hero__inner">
+        <p class="eyebrow">Energy Efficiency & Comfort</p>
+        <h1>Window Replacement in {{CITY}}, {{STATE}}</h1>
+        <p class="lead">
+          New windows should reduce drafts, improve comfort, and refresh your home’s look.
+          We focus on precise measurements, proper sealing, and clean interior/exterior finishes.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn--primary" href="/quote.html?service=Windows">Get a Free Window Quote</a>
+          <a class="btn btn--ghost" href="tel:{{PHONE}}">Call {{PHONE}}</a>
+        </div>
+        <p class="microtrust">Serving {{SERVICE_AREA}}. {{LICENSE_LINE}}</p>
+      </div>
+      <img class="page-hero__img" src="/assets/services/windows-hero.avif" alt="New replacement windows installed in a home" width="1600" height="900" loading="eager" />
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <h2>Window Styles</h2>
+        <div class="grid grid--3">
+          <div class="card"><h3>Double-Hung</h3><p>A popular classic—easy to operate and clean.</p></div>
+          <div class="card"><h3>Casement</h3><p>Excellent ventilation and tight seals when closed.</p></div>
+          <div class="card"><h3>Picture & Specialty</h3><p>Maximize light and views with fixed or custom shapes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2>What We Check Before Replacing Windows</h2>
+        <ul class="bullets">
+          <li><strong>Drafts & moisture:</strong> signs of failed seals, water intrusion, or rot.</li>
+          <li><strong>Frame condition:</strong> we recommend the right install method for your opening.</li>
+          <li><strong>Efficiency needs:</strong> glass packages and options based on comfort goals.</li>
+          <li><strong>Finish details:</strong> trim lines, caulking, and clean transitions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Windows FAQs</h2>
+        <div class="faq">
+          <details>
+            <summary>How do I know it’s time to replace my windows?</summary>
+            <p>Common signs include drafts, fogging between panes, difficulty opening/closing, visible rot, or rising energy costs.</p>
+          </details>
+          <details>
+            <summary>How long does window replacement take?</summary>
+            <p>Many homes can be completed in a day or two depending on quantity and complexity. We confirm schedule and work plan before start.</p>
+          </details>
+          <details>
+            <summary>Will you handle interior and exterior trim?</summary>
+            <p>Yes. We plan for clean finishes and discuss trim scope during the estimate so expectations are clear.</p>
+          </details>
+          <details>
+            <summary>Can you match existing window styles?</summary>
+            <p>In many cases, yes. We’ll help you select a style that matches your home while improving performance.</p>
+          </details>
+        </div>
+
+        <div class="cta-card">
+          <h3>Upgrade comfort and curb appeal.</h3>
+          <p>Request a window quote and get clear recommendations based on your home and goals.</p>
+          <a class="btn btn--primary" href="/quote.html?service=Windows">Request a Window Quote</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--#include virtual="/partials/footer.html" -->
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Service",
+    "name":"Window Replacement and Window Installation",
+    "provider":{"@type":"LocalBusiness","name":"{{BUSINESS_NAME}}","telephone":"{{PHONE}}","url":"{{URL}}"},
+    "areaServed":"{{SERVICE_AREA}}",
+    "serviceType":"Window Replacement",
+    "url":"{{URL}}/services/windows/"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"How do I know it’s time to replace my windows?","acceptedAnswer":{"@type":"Answer","text":"Common signs include drafts, fogging between panes, difficulty opening/closing, visible rot, or rising energy costs."}},
+      {"@type":"Question","name":"How long does window replacement take?","acceptedAnswer":{"@type":"Answer","text":"Many homes can be completed in a day or two depending on quantity and complexity. We confirm schedule before start."}},
+      {"@type":"Question","name":"Will you handle interior and exterior trim?","acceptedAnswer":{"@type":"Answer","text":"Yes. We plan for clean finishes and confirm trim scope during the estimate."}},
+      {"@type":"Question","name":"Can you match existing window styles?","acceptedAnswer":{"@type":"Answer","text":"In many cases, yes. We help select a style that matches your home while improving performance."}}
+    ]
+  }
+  </script>
+</body>
+</html>

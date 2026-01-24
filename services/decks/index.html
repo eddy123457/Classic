@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deck Builder in {{CITY}}, {{STATE}} | {{BUSINESS_NAME}}</title>
+  <meta name="description" content="Looking for a deck builder in {{CITY}}, {{STATE}}? {{BUSINESS_NAME}} builds and replaces decks with strong framing, clean rail lines, and durable materials for long-term use." />
+  <link rel="canonical" href="{{URL}}/services/decks/" />
+
+  <link rel="preload" as="image" href="/assets/services/decks-hero.avif" fetchpriority="high">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!--#include virtual="/partials/header.html" -->
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="page-hero__inner">
+        <p class="eyebrow">Outdoor Living</p>
+        <h1>Deck Builder in {{CITY}}, {{STATE}}</h1>
+        <p class="lead">
+          A great deck feels sturdy underfoot and looks clean from every angle. We build decks with strong framing,
+          precise rail lines, and materials that match your maintenance preferences.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn--primary" href="/quote.html?service=Decks">Get a Free Deck Quote</a>
+          <a class="btn btn--ghost" href="tel:{{PHONE}}">Call {{PHONE}}</a>
+        </div>
+        <p class="microtrust">Serving {{SERVICE_AREA}}. {{LICENSE_LINE}}</p>
+      </div>
+      <img class="page-hero__img" src="/assets/services/decks-hero.avif" alt="Backyard deck with railing and stairs" width="1600" height="900" loading="eager" />
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <h2>Deck Services</h2>
+        <div class="grid grid--3">
+          <div class="card"><h3>New Deck Builds</h3><p>Custom layouts, stairs, and rail options designed for how you use the space.</p></div>
+          <div class="card"><h3>Deck Replacement</h3><p>Replace worn boards, rail systems, or rebuild when structure is compromised.</p></div>
+          <div class="card"><h3>Repairs & Upgrades</h3><p>Selective repairs, railing updates, and safety improvements when the core is sound.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2>Materials</h2>
+        <div class="grid grid--2">
+          <div class="card">
+            <h3>Pressure-Treated Wood</h3>
+            <p>Classic look with upfront value. Requires regular maintenance to keep it looking its best.</p>
+          </div>
+          <div class="card">
+            <h3>Composite Decking</h3>
+            <p>Low maintenance and consistent appearance. Great for homeowners who want long-term simplicity.</p>
+          </div>
+        </div>
+        <p class="note">We’ll recommend material choices based on budget, sun exposure, and your preferred maintenance level.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Deck FAQs</h2>
+        <div class="faq">
+          <details>
+            <summary>How do I know if my deck can be repaired or needs replacement?</summary>
+            <p>If framing and footings are solid, repairs may be possible. If there’s widespread rot, instability, or structural issues, replacement is usually safer and more cost-effective.</p>
+          </details>
+          <details>
+            <summary>Can you rebuild the surface but keep the structure?</summary>
+            <p>Sometimes. We inspect the framing condition and connections, then recommend the safest option.</p>
+          </details>
+          <details>
+            <summary>What affects deck cost the most?</summary>
+            <p>Size, height, stairs, railing type, and material choice (wood vs composite) have the largest impact.</p>
+          </details>
+          <details>
+            <summary>How long does a deck project take?</summary>
+            <p>Project timelines vary by size and complexity. We provide a schedule during the estimate and communicate throughout the build.</p>
+          </details>
+        </div>
+
+        <div class="cta-card">
+          <h3>Let’s design a deck you’ll actually use.</h3>
+          <p>Request a deck quote and get a clear plan for layout, materials, and timeline.</p>
+          <a class="btn btn--primary" href="/quote.html?service=Decks">Request a Deck Quote</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--#include virtual="/partials/footer.html" -->
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Service",
+    "name":"Deck Building and Deck Replacement",
+    "provider":{"@type":"LocalBusiness","name":"{{BUSINESS_NAME}}","telephone":"{{PHONE}}","url":"{{URL}}"},
+    "areaServed":"{{SERVICE_AREA}}",
+    "serviceType":"Deck Builder",
+    "url":"{{URL}}/services/decks/"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"How do I know if my deck can be repaired or needs replacement?","acceptedAnswer":{"@type":"Answer","text":"If framing and footings are solid, repairs may be possible. If there’s widespread rot, instability, or structural issues, replacement is usually safer and more cost-effective."}},
+      {"@type":"Question","name":"Can you rebuild the surface but keep the structure?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. We inspect the framing condition and connections, then recommend the safest option."}},
+      {"@type":"Question","name":"What affects deck cost the most?","acceptedAnswer":{"@type":"Answer","text":"Size, height, stairs, railing type, and material choice (wood vs composite) have the largest impact."}},
+      {"@type":"Question","name":"How long does a deck project take?","acceptedAnswer":{"@type":"Answer","text":"Timelines vary by size and complexity. We provide a schedule during the estimate and communicate throughout the build."}}
+    ]
+  }
+  </script>
+</body>
+</html>
