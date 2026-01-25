@@ -1,403 +1,410 @@
-/* =========================================================
-9) MEGA MENU SHELL (overlay + backdrop)
-========================================================= */
+:root{
+  --header-h: 88px;                 /* IMPORTANT: match your site header */
+  --mega-radius: 18px;
+  --mega-dur: 260ms;
+  --mega-ease: cubic-bezier(.2,.8,.2,1);
+
+  --mega-bg: rgba(7, 10, 16, 0.92);
+  --mega-border: rgba(255,255,255,0.10);
+  --mega-soft: rgba(255,255,255,0.06);
+  --mega-soft2: rgba(255,255,255,0.10);
+}
+
+body.is-megaOpen{
+  overflow: hidden;
+}
 
 /* Overlay wrapper */
-.mega {
+.mega{
   position: fixed;
   inset: 0;
   z-index: 1200;
 
-  /* animateable */
-  opacity: 0;
+  /* hidden state */
   visibility: hidden;
   pointer-events: none;
-
-  transition: opacity var(--mega-dur) var(--mega-ease),
-    visibility 0s linear var(--mega-dur);
 }
 
-.mega[hidden] {
-  display: block !important;
-}
-
-/* When open, allow interaction */
-body.is-megaOpen .mega {
-  /*   visibility: visible;
-  pointer-events: auto; */
-
-  opacity: 1;
+body.is-megaOpen .mega{
   visibility: visible;
   pointer-events: auto;
-
-  transition: opacity var(--mega-dur) var(--mega-ease), visibility 0s linear 0s;
 }
 
-/* Optional: click-to-close backdrop (if you add this element back) */
-.mega__backdrop {
+/* Keep hidden attribute compatible with animation approach */
+.mega[hidden]{ display: block !important; }
+
+/* Dark overlay (constant dark; no fade) */
+.mega__backdrop{
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.96);
-  /*   z-index: 0;
-  pointer-events: auto; */
-  opacity: 1;
-  transition: none;
+  background: rgba(0,0,0,0.92);  /* always dark */
 }
 
-body.is-megaOpen .mega__backdrop {
-  opacity: 1;
-}
-
-/* =========================================================
-MEGA MENU (panel + tabs)
-- right side slide-in panel
-- left = sections, right = content
-========================================================= */
-
-/* ---------- Mega panel shell ---------- */
-.mega__panel {
-  /* top: var(--topbar-h); so the menu does not go over the header   */
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: 0 !important;
-
+/* Panel sits UNDER the header */
+.mega__panel{
   position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
 
-  z-index: 1;
+  margin: 0 auto;
+  width: 100%;
+  background: var(--mega-bg);
+  border-top: 1px solid var(--mega-border);
 
-  height: 100dvh;
-  width: 100% !important;
-  max-width: none !important;
+  /* “sheet” feel */
+  border-radius: var(--mega-radius) var(--mega-radius) 0 0;
+  box-shadow: 0 -10px 60px rgba(0,0,0,0.55);
 
-  /* glassy dark */
-  background: rgba(7, 10, 16, 0.92);
-  backdrop-filter: blur(14px);
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
-  /* layout: top / body / bottom */
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  /* allow child scrollers to work */
-  min-height: 0;
-  /* Push panel content below the header */
-  padding-top: var(--topbar-h, 72px);
-  pointer-events: auto;
-  inset: 0;
-
-  /* slide from top */
-  /*   transform: translateY(-100%); */
-  transform: translate3d(0, -130%, 0);
-
-  transition: transform var(--mega-dur) var(--mega-ease) !important;
-  will-change: transform;
-
-  /* layout */
-  place-items: center;
-  padding: clamp(18px, 4vw, 48px);
-
-  margin: 0 !important;
+  /* motion */
+  transform: translateY(14px);
+  opacity: 0;
+  transition:
+    transform var(--mega-dur) var(--mega-ease),
+    opacity var(--mega-dur) var(--mega-ease);
 }
 
-body.is-megaOpen .mega__panel {
-  transform: translate3d(0, 0, 0);
+body.is-megaOpen .mega__panel{
+  transform: translateY(0);
+  opacity: 1;
 }
 
-/* If you have decorative pseudo-elements, never let them eat clicks */
-.mega__panel::before,
-.mega__panel::after {
-  pointer-events: none;
-}
-
-/* lock scroll when menu open */
-body.is-megaOpen {
-  overflow: hidden;
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .mega__panel {
-    animation: none !important;
-    transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
-  }
-}
-
-/* ---------- Mega top bar ---------- */
-.mega__top {
+/* Menu chrome row */
+.mega__chrome{
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 
-  padding: 16px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--mega-border);
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(10px);
 }
 
-.mega__brand {
+.mega__chromeLeft,
+.mega__chromeRight{
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+}
+
+.mega__brand{
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+
+.mega__divider{
+  width: 1px;
+  height: 18px;
+  background: var(--mega-border);
+}
+
+.mega__chromeLink{
+  color: rgba(255,255,255,0.78);
   text-decoration: none;
-  color: var(--text);
-}
-
-.mega__topActions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.mega__close,
-.btnMini {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text);
-  cursor: pointer;
-}
-
-.mega__close {
-  width: 42px;
-  height: 42px;
-}
-
-.btnMini {
-  padding: 10px 12px;
-  text-decoration: none;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
 }
+.mega__chromeLink:hover{ color: rgba(255,255,255,0.95); }
 
-.mega__close:hover,
-.btnMini:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.btnMini--primary {
-  background: linear-gradient(
-    140deg,
-    rgba(232, 195, 106, 0.98),
-    rgba(232, 195, 106, 0.78)
-  );
-  border-color: rgba(232, 195, 106, 0.3);
-  color: #111;
-}
-
-/* ---------- Mega body ---------- */
-.mega__body {
+.mega__close{
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--mega-border);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.92);
+  cursor: pointer;
   display: grid;
-  grid-template-columns: 320px 1fr;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
+  transition: transform var(--mega-dur) var(--mega-ease), background var(--mega-dur) var(--mega-ease);
+}
+.mega__close:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.10);
+}
+
+/* Body layout */
+.mega__body{
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 0;
+  height: calc(100% - 56px - 52px); /* chrome + bottom */
+  min-height: 0; /* allow children scroll */
+}
+
+/* Left rail */
+.mega__sections{
+  z-index: 1600;
+  padding: 14px;
+  border-right: 1px solid var(--mega-border);
+  background: rgba(255,255,255,0.02);
+
+  display: grid;
+  grid-auto-rows: min-content;
+  gap: 8px;
+  align-content: start;
   min-height: 0;
 }
 
-/* Left column */
-/* .mega__sections{
-  padding: 16px 10px;
-  border-right: 1px solid rgba(255,255,255,.1);
+.mega__section{
+  z-index: 1600;
+  width: 100%;
+  text-align: left;
+  
+  font-size: 26px;
 
-  overflow: auto;
+  padding: 11px 12px;
+  border-radius: 12px;
+
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255,255,255,0.78);
+  font-weight: 800;
+  cursor: pointer;
+
+  transition:
+    background var(--mega-dur) var(--mega-ease),
+    border-color var(--mega-dur) var(--mega-ease),
+    transform var(--mega-dur) var(--mega-ease),
+    color var(--mega-dur) var(--mega-ease);
+}
+
+.mega__section:hover{
+  background: rgba(255,255,255,0.05);
+  transform: translateX(1px);
+  color: rgba(255,255,255,0.92);
+}
+
+.mega__section.is-active{
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.98);
+}
+
+.mega__sectionsFooter{
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--mega-border);
+
+  display: grid;
+  gap: 8px;
+}
+
+.mega__link{
+  color: rgba(255,255,255,0.70);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 26px;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.mega__link:hover{
+  color: rgba(255,255,255,0.95);
+  background: rgba(255,255,255,0.05);
+}
+
+/* Right content */
+.mega__content{
+  position: relative;
   min-height: 0;
+  padding: 18px 18px 14px;
+  overflow: hidden; /* we animate panels */
+}
 
-  position: relative;
-  z-index: 2; 
-} */
+/* Panels animate in/out like Y.co */
+.mega__tab{
+  position: absolute;
+  inset: 18px 18px 14px 18px;
+  overflow: auto;
+  padding-right: 6px;
 
-.mega__sections {
-  position: relative;
-  z-index: 20;
-  isolation: isolate; /* prevents weird stacking bleed */
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+
+  transition:
+    opacity var(--mega-dur) var(--mega-ease),
+    transform var(--mega-dur) var(--mega-ease);
+}
+
+.mega__tab.is-active{
+  opacity: 1;
+  transform: translateY(0);
   pointer-events: auto;
 }
 
-/* If you (or a framework) added fade/overlay pseudo-elements, they must NOT eat clicks */
-.mega__sections::before,
-.mega__sections::after,
-.mega__body::before,
-.mega__body::after {
-  pointer-events: none !important;
+/* Headline */
+.mega__h{
+  font-size: 26px;
+  letter-spacing: -0.2px;
+  margin: 4px 0 14px;
 }
 
-.mega__section {
-  width: 100%;
-  text-align: left;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1px solid transparent;
-  background: transparent;
-
-  color: rgba(255, 255, 255, 0.82);
-  font-weight: 850;
-  font-size: 16px;
-  cursor: pointer;
-
-  position: relative;
-  z-index: 30 !important;
-  pointer-events: auto !important;
-}
-
-.mega__section:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.mega__section.is-active {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(232, 195, 106, 0.24);
-  color: rgba(255, 255, 255, 0.95);
-}
-
-/* If your section label has inner spans/icons, make sure they don't block the button */
-.mega__section * {
-  pointer-events: none; /* click goes to the button itself */
-}
-
-/* Left column footer */
-.mega__sectionsFooter {
-  margin-top: 16px;
-  padding: 10px 14px;
+/* Grid inside panel */
+.mega__grid{
   display: grid;
-  gap: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.mega__link {
-  color: rgba(255, 255, 255, 0.72);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 14px;
-}
-.mega__link:hover {
-  color: rgba(255, 255, 255, 0.92);
-}
-
-/* Right column */
-.mega__content {
-  padding: 18px;
-  overflow: auto;
-  min-height: 0;
-}
-
-/* tabs */
-.mega__tab {
-  display: none;
-}
-.mega__tab.is-active {
-  display: block;
-}
-
-/* ---------- Tab inner layout ---------- */
-.mega__h {
-  margin: 0 0 12px;
-  font-size: 24px;
-  letter-spacing: -0.01em;
-}
-
-.mega__grid {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 14px;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
   align-items: start;
 }
 
-.mega__col {
+.mega__col{
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
-.mega__item {
+.mega__item{
   display: block;
-  padding: 14px;
+  padding: 14px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--mega-border);
+  background: rgba(255,255,255,0.04);
+
   text-decoration: none;
-  font-weight: 750;
+  color: rgba(255,255,255,0.92);
+  font-weight: 800;
+
+  transition:
+    transform var(--mega-dur) var(--mega-ease),
+    background var(--mega-dur) var(--mega-ease),
+    border-color var(--mega-dur) var(--mega-ease);
 }
 
-.mega__item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(232, 195, 106, 0.22);
+.mega__item:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.16);
 }
 
-.mega__item--all {
-  background: rgba(232, 195, 106, 0.1);
-  border-color: rgba(232, 195, 106, 0.2);
-  color: rgba(232, 195, 106, 0.95);
+.mega__item--all{
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.18);
 }
 
-.mega__feature {
-  padding: 16px;
+/* Feature card */
+.mega__feature{
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: radial-gradient(
-      700px 300px at 25% 0%,
-      rgba(232, 195, 106, 0.12),
-      transparent 70%
-    ),
-    rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--mega-border);
+  background:
+    radial-gradient(900px 360px at 20% 0%, rgba(232,195,106,0.10), transparent 70%),
+    radial-gradient(900px 360px at 90% 10%, rgba(138,211,255,0.08), transparent 70%),
+    rgba(255,255,255,0.03);
+  padding: 16px;
+  position: sticky;
+  top: 0;
 }
 
-.mega__kicker {
-  margin: 0 0 8px;
-  color: rgba(232, 195, 106, 0.95);
-  font-weight: 850;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.mega__kicker{
   font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin: 0 0 6px;
+  font-weight: 800;
 }
 
-.mega__fTitle {
+.mega__fTitle{
   margin: 0 0 6px;
   font-size: 18px;
-}
-.mega__fText {
-  margin: 0 0 12px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 14px;
+  letter-spacing: -0.1px;
 }
 
-/* ---------- Mega bottom bar ---------- */
-.mega__bottom {
+.mega__fText{
+  margin: 0 0 12px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Bottom bar */
+.mega__bottom{
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-
-  padding: 14px 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.mega__quick {
-  display: flex;
-  flex-wrap: wrap;
   gap: 10px;
-  align-items: center;
+
+  padding: 10px 16px;
+  border-top: 1px solid var(--mega-border);
+  background: rgba(255,255,255,0.02);
 }
 
-.mega__quick a {
-  color: rgba(255, 255, 255, 0.74);
+.mega__quick,
+.mega__enquire{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mega__muted{
+  color: rgba(255,255,255,0.62);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.mega__quick a{
+  color: rgba(255,255,255,0.78);
   text-decoration: none;
   font-weight: 700;
   font-size: 13px;
 }
-.mega__quick a:hover {
-  color: rgba(255, 255, 255, 0.92);
-}
+.mega__quick a:hover{ color: rgba(255,255,255,0.95); }
 
-.mega__enquire {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+/* Mobile */
+@media (max-width: 900px){
+  :root{ --header-h: 72px; }
 
-.mega__muted {
-  color: rgba(255, 255, 255, 0.62);
-  font-size: 13px;
-  font-weight: 700;
+  .mega__panel{
+    width: 100%;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .mega__body{
+    grid-template-columns: 1fr;
+    height: calc(100% - 56px - 52px);
+  }
+
+  .mega__sections{
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    overflow: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--mega-border);
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .mega__section{
+    white-space: nowrap;
+  }
+
+  .mega__sectionsFooter{
+    display: none; /* keep it clean on mobile */
+  }
+
+  .mega__content{
+    padding: 14px;
+  }
+
+  .mega__tab{
+    inset: 14px;
+  }
+
+  .mega__grid{
+    grid-template-columns: 1fr;
+  }
+
+  .mega__feature{
+    position: relative;
+    top: auto;
+  }
+  
+  
+
 }

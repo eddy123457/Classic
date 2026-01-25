@@ -12,24 +12,38 @@
   left: 0;
   right: 0;
   width: 97%;
+/*  this is why you cant click decks but if its less you loose the close button  */
   z-index: 1500;
 }
 
-/* When menu is open, lock topbar in place */
-body.is-megaOpen .topbar,
-html.is-megaOpen .topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-
-  transform: none !important; /* defeats hide-on-scroll translate */
-  transition: none !important; /* defeats slide animations */
+/* Hide logo while mega menu is open */
+body.is-megaOpen .topbar__logo,
+body.is-megaOpen .site-logo,
+body.is-megaOpen .logo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms;
 }
 
-/* so the menu button doesnt move when it is clicked */
 body.is-megaOpen .topbar {
-  width: 97%;
+  pointer-events: none;
+}
+
+/* Re-enable clicks on specific header controls you still need */
+body.is-megaOpen .topbar .topbar__actions,
+body.is-megaOpen .topbar [data-mega-toggle],
+body.is-megaOpen .topbar .mega__close,
+body.is-megaOpen .topbar [data-mega-close]{
+  pointer-events: auto;
+}
+
+/* When menu closes, restore immediately */
+.topbar__logo,
+.site-logo,
+.logo {
+  transition: opacity 200ms ease, transform 200ms ease, visibility 0s;
 }
 
 .topbar__inner {

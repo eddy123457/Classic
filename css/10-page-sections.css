@@ -372,3 +372,493 @@ PAGE SECTIONS
     transition: none;
   }
 }
+
+/* =========================================================
+   REVIEWS — Classic Remodeling (FULL-WIDTH INFINITE MARQUEE)
+========================================================= */
+
+.crReviews__head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.crReviews__title{
+  margin:0;
+  font-size: clamp(28px, 3vw, 44px);
+  letter-spacing: -0.02em;
+}
+
+.crReviews__sub{
+  margin: 8px 0 0;
+  opacity: .78;
+}
+
+/* CTA (scoped) */
+.crReviews__cta{
+  display:inline-flex;
+  align-items:center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .25s ease, background .25s ease, border-color .25s ease;
+}
+.crReviews__cta:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.09);
+  border-color: rgba(255,255,255,.22);
+}
+
+@media (max-width: 980px){
+  .crReviews__head{ flex-direction:column; align-items:flex-start; }
+}
+
+/* =========================================================
+   FULL-WIDTH MARQUEE (the “missing” original structure)
+========================================================= */
+
+/* Break out of container */
+/* --- Tune marquee sizing + page fit --- */
+.crMarquee{
+  /* spacing */
+  --crGap: 16px;
+  --crPadX: clamp(14px, 2.6vw, 28px);
+  --crFade: 72px;
+
+  /* card sizing: slightly narrower so the row feels “designed”, not massive */
+  --crCardW: clamp(360px, 32vw, 500px);
+  --crCardWMobile: 86vw;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+
+  padding: 14px 0 6px;
+  scrollbar-width: none;
+}
+
+.crMarquee::-webkit-scrollbar{ display:none; } /* Chrome/Safari hide bar */
+
+/* Kill any old opaque overlay fades (the black bar culprit) */
+.crMarquee::before,
+.crMarquee::after{
+  content: none !important;
+}
+
+/* Edge fade that DOES NOT create bars */
+.crMarquee{
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 var(--crFade),
+    #000 calc(100% - var(--crFade)),
+    transparent 100%
+  );
+          mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 var(--crFade),
+    #000 calc(100% - var(--crFade)),
+    transparent 100%
+  );
+}
+
+@media (max-width: 720px){
+  .crMarquee{ --crFade: 48px; }
+}
+
+/* The track MUST be flex + no-wrap + max-content */
+.crMarquee__track{
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--crGap);
+
+  /* left/right inset so first/last card aren’t glued to screen edge */
+  padding-left: calc(var(--crPadX) + env(safe-area-inset-left));
+  padding-right: calc(var(--crPadX) + env(safe-area-inset-right));
+
+  width: max-content;  /* critical: lets content be wider than viewport */
+}
+
+/* Each card fixed-width so marquee is consistent */
+.crMarquee__track > .crReview{
+  flex: 0 0 var(--crCardW);
+}
+@media (max-width: 740px){
+  .crMarquee__track > .crReview{
+    flex-basis: var(--crCardWMobile);
+  }
+}
+
+/* Optional: if your JS adds .is-paused to .crMarquee */
+.crMarquee.is-paused{
+  scroll-behavior: auto;
+}
+
+/* =========================================================
+   CARD STYLES (keep your Google-ish look)
+========================================================= */
+
+.crReview{
+  position:relative;
+  display:flex;
+  flex-direction: column;
+  
+  height: 600px;
+
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(12,16,24,.72);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  overflow:hidden;
+  
+  /* reduce expensive effects during motion */
+  will-change: transform;
+  backface-visibility: hidden;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,.28); /* lighter than 0 10/30 */
+
+  transform: translateZ(0);
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.crReview:hover{
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,.22);
+  box-shadow: 0 18px 50px rgba(0,0,0,.45);
+}
+.crReview::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: radial-gradient(600px 240px at 12% 0%, rgba(255,255,255,.10), transparent 55%);
+  opacity:0;
+  transition: opacity .28s ease;
+  pointer-events:none;
+}
+.crReview:hover::after{ opacity:1; }
+
+.crReview__top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap: 12px;
+  padding: 16px 16px 10px;
+}
+
+.crChip{
+  flex:0 0 auto;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+}
+
+/* Reviewer */
+.crReviewer{
+  display:flex;
+  gap: 12px;
+  min-width: 0;
+}
+.crReviewer__avatar{
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 999px !important;
+  object-fit: cover !important;
+  display:block !important;
+  border: 1px solid rgba(255,255,255,.16);
+  flex: 0 0 auto;
+}
+.crReviewer__meta{ min-width:0; }
+.crReviewer__nameRow{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  flex-wrap:wrap;
+}
+.crReviewer__name{
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+.crReviewer__row{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  opacity: .86;
+}
+.crReviewer__sep{ opacity:.65; }
+
+/* Tiny Google mark */
+.crG{
+  display:inline-flex;
+  align-items:center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.05);
+  font-size: 12px;
+  opacity: .95;
+}
+.crG__dot{ width:7px; height:7px; border-radius:99px; display:inline-block; }
+.crG__dot--b{ background:#4285F4; }
+.crG__dot--r{ background:#EA4335; }
+.crG__dot--y{ background:#FBBC05; }
+.crG__dot--g{ background:#34A853; }
+.crG__txt{ opacity:.9; }
+
+/* Stars (JS injects .crStar spans) */
+.crStars{ display:inline-flex; gap: 4px; }
+.crStars .crStar{
+  width: 14px;
+  height: 14px;
+  display:inline-block;
+  opacity:.28;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.crStars .crStar.is-on{ opacity:.95; }
+
+/* Project photos: 5:7 tiles */
+.crReview__media.crGallery{
+  padding: 0 16px 6px;
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  overflow: hidden; /* default */
+}
+/* --- Photo tiles: reduce height so cards don’t feel gigantic --- */
+.crReview__media.crGallery > img{
+/*   height: auto !important;
+  width: auto !important;
+  aspect-ratio: 5 / 7 !important;
+  object-fit: cover !important;
+  display: block !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255,255,255,.10);
+  flex: 0 0 auto !important; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: 400px;
+}
+
+
+/* If multiple images, allow internal swipe */
+.crReview__media.crGallery.is-multi{
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.crReview__media.crGallery.is-multi::-webkit-scrollbar{ display:none; }
+.crReview__media.crGallery.is-multi > img{ scroll-snap-align: start; }
+
+/* Body */
+.crReview__body{ padding: 12px 16px 14px; }
+
+/* Default: equal-ish height via clamp (preview) */
+/* --- Equal-ish text blocks so card heights are consistent --- */
+.crReview__text{
+  margin:0;
+  line-height: 1.55;
+  opacity: .95;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 4;     /* was 5 */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/* If you later add JS to expand, toggle .is-expanded on .crReview */
+.crReview.is-expanded .crReview__text{
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  display: block;
+}
+
+/* Footer */
+.crReview__foot{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding: 12px 16px 16px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.crReview__link{
+  font-size: 12px;
+  font-weight: 900;
+  text-decoration:none;
+  color: inherit;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  transition: transform .22s ease, background .22s ease;
+}
+.crReview__link:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.09);
+}
+
+/* Reveal */
+.crReveal{
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.crReveal.is-in{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .crReview, .crReviews__cta, .crReview::after, .crReveal{ transition:none !important; }
+  .crReview:hover{ transform:none; }
+}
+
+
+/* keep hover lift, but don’t force repaints */
+@media (hover:hover){
+  .crReview:hover{
+    transform: translate3d(0,-4px,0);
+  }
+}
+/* =========================================================
+   REVIEWS — Mobile constraints for left-scroll marquee
+   Targets:
+   .crMarquee (viewport scroller)
+   .crMarquee__track (moving flex row)
+   .crReview (cards)
+========================================================= */
+
+/* Ensure marquee never exceeds screen width */
+.crMarquee{
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;          /* must be scrollable */
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.crMarquee::-webkit-scrollbar{ display:none; }
+
+/* Track must stay on one line */
+.crMarquee__track{
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+  width: max-content;        /* critical so track grows naturally */
+  padding: 0 18px;           /* breathing room + helps fades */
+}
+
+/* Optional: edge fades without “black bar” */
+.crMarquee{
+  position: relative;
+  isolation: isolate;
+}
+.crMarquee::before,
+.crMarquee::after{
+  content:"";
+  position:absolute;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  pointer-events:none;
+  z-index: 2;
+}
+.crMarquee::before{
+  left: 0;
+  background: linear-gradient(to right,
+    rgba(7,10,16,1),
+    rgba(7,10,16,0)
+  );
+}
+.crMarquee::after{
+  right: 0;
+  background: linear-gradient(to left,
+    rgba(7,10,16,1),
+    rgba(7,10,16,0)
+  );
+}
+/* =========================
+   Mobile sizing (translate-based marquee)
+========================= */
+@media (max-width: 980px){
+  .crMarquee__track{
+    gap: 14px;
+    padding: 0 14px; /* gives breathing room at edges */
+  }
+
+  .crReview{
+    flex: 0 0 auto;
+    width: min(86vw, 420px); /* 1 card with peek */
+  }
+
+  .crReview__top{ padding: 14px 14px 10px; }
+  .crReview__body{ padding: 10px 14px 12px; }
+  .crReview__foot{ padding: 10px 14px 14px; }
+
+  .crReview__media.crGallery{
+    padding: 0 14px 6px;
+    gap: 10px;
+  }
+  .crReview__media.crGallery > img{
+    height: 240px !important;
+    aspect-ratio: 5 / 7 !important;
+  }
+}
+
+@media (max-width: 520px){
+  .crMarquee__track{
+    gap: 12px;
+    padding: 0 12px;
+  }
+  .crReview{
+    width: 88vw;
+    border-radius: 16px;
+  }
+  .crReviewer__avatar{
+    width: 40px !important;
+    height: 40px !important;
+  }
+  .crReview__media.crGallery > img{
+    height: 210px !important;
+  }
+
+  .crMarquee::before,
+  .crMarquee::after{
+    width: 44px;
+  }
+}
+
+/* Reduce jank on mobile */
+@media (max-width: 980px){
+  .crReview{
+    transform: translateZ(0);
+    will-change: transform;
+  }
+}
+
+/* Prevent text selection while swiping */
+.crMarquee, .crMarquee *{
+  -webkit-user-select: none;
+  user-select: none;
+}

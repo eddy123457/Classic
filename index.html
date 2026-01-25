@@ -30,7 +30,6 @@
   <link rel="stylesheet" href="/css/14-phone-icon.css" />
   <link rel="stylesheet" href="/css/15-mobile-tweaks.css" />
   <link rel="stylesheet" href="/css/16-footer.css" />
-  <link rel="stylesheet" href="/css/17-reviews.css" />
 
   <!-- Local Business Schema (edit details) -->
   <script type="application/ld+json">
@@ -94,7 +93,7 @@
           </svg>
         </a>
 
-        <button class="menuBtn" type="button" aria-haspopup="dialog" aria-controls="megaNav" aria-expanded="false" aria-label="Open menu" data-mega-toggle>
+   <button class="menuBtn" type="button" aria-haspopup="dialog" aria-controls="megaNav" aria-expanded="false" aria-label="Open menu" data-mega-toggle>
           <span class="menuBtn__label menuBtn__label--closed">Menu</span>
           <span class="menuBtn__label menuBtn__label--open">Close</span>
 
@@ -110,162 +109,272 @@
   <!-- =========================
        FULLSCREEN MEGA NAV OVERLAY
        ========================= -->
-  <div class="mega" id="megaNav" role="dialog" aria-modal="true" aria-label="Site menu" hidden data-mega>
-    <div class="mega__backdrop" data-mega-close></div>
-    <div class="mega__panel" role="document">
-      <div class="mega__body">
-        <!-- LEFT: sections -->
-        <nav class="mega__sections" aria-label="Menu sections">
-          <button class="mega__section is-active" type="button" data-mega-tab="decks">Decks</button>
-          <button class="mega__section" type="button" data-mega-tab="roofing">Roofing</button>
-          <button class="mega__section" type="button" data-mega-tab="siding">Siding</button>
-          <button class="mega__section" type="button" data-mega-tab="windows">Windows</button>
-          <button class="mega__section" type="button" data-mega-tab="doors">Doors</button>
+  <div
+  class="mega"
+  id="megaNav"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site menu"
+  hidden
+  data-mega
+>
+  <div class="mega__backdrop" data-mega-close tabindex="-1" aria-hidden="true"></div>x
+  <div class="mega__panel" role="document">  
+    <div class="mega__body">
+      <!-- LEFT: sections -->
+      <nav class="mega__sections" aria-label="Menu sections" role="tablist">
+        <button
+          class="mega__section is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          tabindex="0"
+          id="megaTab-decks"
+          aria-controls="megaPanel-decks"
+          data-mega-tab="decks"
+        >Decks</button>
 
-          <button class="mega__section" type="button" data-mega-tab="about">About</button>
+        <button
+          class="mega__section"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          id="megaTab-roofing"
+          aria-controls="megaPanel-roofing"
+          data-mega-tab="roofing"
+        >Roofing</button>
 
-          <div class="mega__sectionsFooter">
-            <a class="mega__link" href="#services" data-scroll data-mega-close>Services</a>
-            <a class="mega__link" href="#work" data-scroll data-mega-close>Work</a>
-            <a class="mega__link" href="#reviews" data-scroll data-mega-close>Reviews</a>
-            <a class="mega__link" href="#contact" data-scroll data-mega-close>Contact</a>
-          </div>
-        </nav>
+        <button
+          class="mega__section"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          id="megaTab-siding"
+          aria-controls="megaPanel-siding"
+          data-mega-tab="siding"
+        >Siding</button>
 
-        <div class="mega__content" aria-label="Menu content">
-          <!-- Decks -->
-          <section class="mega__tab is-active" data-mega-panel="decks">
-            <h2 class="mega__h">Decks</h2>
-            <div class="mega__grid">
-              <div class="mega__col">
-                <a class="mega__item" href="/services/deck-repair/" data-mega-close>Deck Repair</a>
-                <a class="mega__item" href="/services/deck-rebuild/" data-mega-close>Deck Rebuild</a>
-                <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Get a Deck Quote →</a>
-              </div>
+        <button
+          class="mega__section"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          id="megaTab-windows"
+          aria-controls="megaPanel-windows"
+          data-mega-tab="windows"
+        >Windows</button>
 
-              <aside class="mega__feature">
-                <p class="mega__kicker">Outdoor living</p>
-                <h3 class="mega__fTitle">Safe + Solid</h3>
-                <p class="mega__fText">Replace soft boards and level railings fast.</p>
-                <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Request Quote</a>
-              </aside>
-            </div>
-          </section>
+        <button
+          class="mega__section"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          id="megaTab-doors"
+          aria-controls="megaPanel-doors"
+          data-mega-tab="doors"
+        >Doors</button>
 
-          <!-- Roofing -->
-          <section class="mega__tab" data-mega-panel="roofing">
-            <h2 class="mega__h">Roofing</h2>
-            <div class="mega__grid">
-              <div class="mega__col">
-                <a class="mega__item" href="/services/roof-replacement/" data-mega-close>Roof Replacement</a>
-                <a class="mega__item" href="/services/roof-repair/" data-mega-close>Roof Repair</a>
-                <a class="mega__item" href="/services/storm-damage/" data-mega-close>Storm Damage</a>
-                <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Get a Roofing Quote →</a>
-              </div>
+        <button
+          class="mega__section"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          id="megaTab-about"
+          aria-controls="megaPanel-about"
+          data-mega-tab="about"
+        >About</button>
 
-              <aside class="mega__feature">
-                <p class="mega__kicker">Featured</p>
-                <h3 class="mega__fTitle">Free Roof Inspection</h3>
-                <p class="mega__fText">Clear scope, photos, and a written estimate.</p>
-                <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Request Quote</a>
-              </aside>
-            </div>
-          </section>
-
-          <!-- Siding -->
-          <section class="mega__tab" data-mega-panel="siding">
-            <h2 class="mega__h">Siding</h2>
-            <div class="mega__grid">
-              <div class="mega__col">
-                <a class="mega__item" href="/services/siding-installation/" data-mega-close>New Siding</a>
-                <a class="mega__item" href="/services/siding-repair/" data-mega-close>Siding Repair</a>
-                <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Request Quote</a>
-              </div>
-
-              <aside class="mega__feature">
-                <p class="mega__kicker">Popular</p>
-                <h3 class="mega__fTitle">Curb Appeal Upgrade</h3>
-                <p class="mega__fText">Siding + trim for a clean exterior refresh.</p>
-                <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Get a Quote</a>
-              </aside>
-            </div>
-          </section>
-
-          <!-- Windows -->
-          <section class="mega__tab" data-mega-panel="windows">
-            <h2 class="mega__h">Windows</h2>
-            <div class="mega__grid">
-              <div class="mega__col">
-                <a class="mega__item" href="/services/window-replacement/" data-mega-close>Window Replacement</a>
-                <a class="mega__item" href="/services/energy-upgrades/" data-mega-close>Energy Upgrades</a>
-                <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Get a Quote</a>
-              </div>
-
-              <aside class="mega__feature">
-                <p class="mega__kicker">Comfort</p>
-                <h3 class="mega__fTitle">Lower Drafts, Lower Bills</h3>
-                <p class="mega__fText">Proper flashing & sealing on every install.</p>
-                <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Get a Quote</a>
-              </aside>
-            </div>
-          </section>
-
-          <!-- Doors -->
-          <section class="mega__tab" data-mega-panel="doors">
-            <h2 class="mega__h">Doors</h2>
-            <div class="mega__grid">
-              <div class="mega__col">
-                <a class="mega__item" href="/services/entry-doors/" data-mega-close>Entry Doors</a>
-                <a class="mega__item" href="/services/sliding-doors/" data-mega-close>Sliding Doors</a>
-                <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Get a Quote</a>
-              </div>
-
-              <aside class="mega__feature">
-                <p class="mega__kicker">Security</p>
-                <h3 class="mega__fTitle">Better Seal, Better Lockup</h3>
-                <p class="mega__fText">Upgrade your entry with modern fit & hardware.</p>
-                <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Get a Quote</a>
-              </aside>
-            </div>
-          </section>
-
-          <!-- About -->
-          <section class="mega__tab" data-mega-panel="about">
-            <h2 class="mega__h">About</h2>
-            <div class="mega__grid">
-              <div class="mega__col">
-                <a class="mega__item" href="/about/" data-mega-close>Company</a>
-                <a class="mega__item" href="/service-area/" data-mega-close>Service Area</a>
-                <a class="mega__item" href="/reviews/" data-mega-close>Reviews</a>
-                <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Contact →</a>
-              </div>
-
-              <aside class="mega__feature">
-                <p class="mega__kicker">Fast response</p>
-                <h3 class="mega__fTitle">Let’s talk</h3>
-                <p class="mega__fText">We’ll send a clear written estimate.</p>
-                <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Get a Quote</a>
-              </aside>
-            </div>
-          </section>
+        <div class="mega__sectionsFooter" aria-label="On-page links">
+          <a class="mega__link" href="#services" data-scroll data-mega-close>Services</a>
+          <a class="mega__link" href="#work" data-scroll data-mega-close>Work</a>
+          <a class="mega__link" href="#reviews" data-scroll data-mega-close>Reviews</a>
         </div>
+      </nav>
+
+      <!-- RIGHT: content panels -->
+      <div class="mega__content" aria-label="Menu content">
+        <!-- Decks -->
+        <section
+          class="mega__tab is-active"
+          role="tabpanel"
+          tabindex="0"
+          id="megaPanel-decks"
+          aria-labelledby="megaTab-decks"
+          data-mega-panel="decks"
+        >
+          <h2 class="mega__h">Decks</h2>
+
+          <div class="mega__grid">
+            <div class="mega__col">
+              <a class="mega__item" href="/services/deck-repair/" data-mega-close>Deck Repair</a>
+              <a class="mega__item" href="/services/deck-rebuild/" data-mega-close>Deck Rebuild</a>
+              <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Get a Deck Quote →</a>
+            </div>
+
+            <aside class="mega__feature">
+              <p class="mega__kicker">Outdoor living</p>
+              <h3 class="mega__fTitle">Safe + Solid</h3>
+              <p class="mega__fText">Replace soft boards and level railings fast.</p>
+              <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Request Quote</a>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Roofing -->
+        <section
+          class="mega__tab"
+          role="tabpanel"
+          tabindex="0"
+          hidden
+          id="megaPanel-roofing"
+          aria-labelledby="megaTab-roofing"
+          data-mega-panel="roofing"
+        >
+          <h2 class="mega__h">Roofing</h2>
+          <div class="mega__grid">
+            <div class="mega__col">
+              <a class="mega__item" href="/services/roof-replacement/" data-mega-close>Roof Replacement</a>
+              <a class="mega__item" href="/services/roof-repair/" data-mega-close>Roof Repair</a>
+              <a class="mega__item" href="/services/storm-damage/" data-mega-close>Storm Damage</a>
+              <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Get a Roofing Quote →</a>
+            </div>
+            <aside class="mega__feature">
+              <p class="mega__kicker">Featured</p>
+              <h3 class="mega__fTitle">Free Roof Inspection</h3>
+              <p class="mega__fText">Clear scope, photos, and a written estimate.</p>
+              <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Request Quote</a>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Siding -->
+        <section
+          class="mega__tab"
+          role="tabpanel"
+          tabindex="0"
+          hidden
+          id="megaPanel-siding"
+          aria-labelledby="megaTab-siding"
+          data-mega-panel="siding"
+        >
+          <h2 class="mega__h">Siding</h2>
+          <div class="mega__grid">
+            <div class="mega__col">
+              <a class="mega__item" href="/services/siding-installation/" data-mega-close>New Siding</a>
+              <a class="mega__item" href="/services/siding-repair/" data-mega-close>Siding Repair</a>
+              <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Request Quote</a>
+            </div>
+            <aside class="mega__feature">
+              <p class="mega__kicker">Popular</p>
+              <h3 class="mega__fTitle">Curb Appeal Upgrade</h3>
+              <p class="mega__fText">Siding + trim for a clean exterior refresh.</p>
+              <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Get a Quote</a>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Windows -->
+        <section
+          class="mega__tab"
+          role="tabpanel"
+          tabindex="0"
+          hidden
+          id="megaPanel-windows"
+          aria-labelledby="megaTab-windows"
+          data-mega-panel="windows"
+        >
+          <h2 class="mega__h">Windows</h2>
+          <div class="mega__grid">
+            <div class="mega__col">
+              <a class="mega__item" href="/services/window-replacement/" data-mega-close>Window Replacement</a>
+              <a class="mega__item" href="/services/energy-upgrades/" data-mega-close>Energy Upgrades</a>
+              <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Get a Quote</a>
+            </div>
+            <aside class="mega__feature">
+              <p class="mega__kicker">Comfort</p>
+              <h3 class="mega__fTitle">Lower Drafts, Lower Bills</h3>
+              <p class="mega__fText">Proper flashing & sealing on every install.</p>
+              <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Get a Quote</a>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Doors -->
+        <section
+          class="mega__tab"
+          role="tabpanel"
+          tabindex="0"
+          hidden
+          id="megaPanel-doors"
+          aria-labelledby="megaTab-doors"
+          data-mega-panel="doors"
+        >
+          <h2 class="mega__h">Doors</h2>
+          <div class="mega__grid">
+            <div class="mega__col">
+              <a class="mega__item" href="/services/entry-doors/" data-mega-close>Entry Doors</a>
+              <a class="mega__item" href="/services/sliding-doors/" data-mega-close>Sliding Doors</a>
+              <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Get a Quote</a>
+            </div>
+            <aside class="mega__feature">
+              <p class="mega__kicker">Security</p>
+              <h3 class="mega__fTitle">Better Seal, Better Lockup</h3>
+              <p class="mega__fText">Upgrade your entry with modern fit & hardware.</p>
+              <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Get a Quote</a>
+            </aside>
+          </div>
+        </section>
+
+        <!-- About -->
+        <section
+          class="mega__tab"
+          role="tabpanel"
+          tabindex="0"
+          hidden
+          id="megaPanel-about"
+          aria-labelledby="megaTab-about"
+          data-mega-panel="about"
+        >
+          <h2 class="mega__h">About</h2>
+          <div class="mega__grid">
+            <div class="mega__col">
+              <a class="mega__item" href="/about/" data-mega-close>Company</a>
+              <a class="mega__item" href="/service-area/" data-mega-close>Service Area</a>
+              <a class="mega__item" href="/reviews/" data-mega-close>Reviews</a>
+              <a class="mega__item mega__item--all" href="#contact" data-scroll data-mega-close>Contact →</a>
+            </div>
+            <aside class="mega__feature">
+              <p class="mega__kicker">Fast response</p>
+              <h3 class="mega__fTitle">Let’s talk</h3>
+              <p class="mega__fText">We’ll send a clear written estimate.</p>
+              <a class="btnMini btnMini--primary" href="#contact" data-scroll data-mega-close>Get a Quote</a>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="mega__bottom">
+      <div class="mega__quick">
+        <span class="mega__muted">Quick links:</span>
+        <a href="/financing/" data-mega-close>Financing</a>
+        <a href="/warranty/" data-mega-close>Warranty</a>
+        <a href="/privacy.html" data-mega-close>Privacy</a>
       </div>
 
-      <div class="mega__bottom">
-        <div class="mega__quick">
-          <span class="mega__muted">Quick links:</span>
-          <a href="/financing/" data-mega-close>Financing</a>
-          <a href="/warranty/" data-mega-close>Warranty</a>
-          <a href="/privacy.html" data-mega-close>Privacy</a>
-        </div>
-
-        <div class="mega__enquire">
-          <span class="mega__muted">Need help now?</span>
-          <a class="btnMini btnMini--primary" href="tel:+10000000000" data-phone>Call</a>
-        </div>
+      <div class="mega__enquire">
+        <span class="mega__muted">Need help now?</span>
+        <a class="btnMini btnMini--primary" href="tel:+10000000000" data-phone data-mega-close>Call</a>
       </div>
     </div>
   </div>
+</div>
+
 
   <!-- =========================
        PAGE CONTENT
@@ -275,7 +384,7 @@
     <section class="hero">
       <div class="hero__media" aria-hidden="true">
         <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="/assets/hero.jpg">
-          <source src="https://assets.codepen.io/16060153/0118.mov" type="video/webm" />
+          <source src="https://assets.codepen.io/16060153/0118%281%29.mp4" type="video/webm" />
         </video>
       </div>
 
@@ -528,109 +637,173 @@
 
         <div class="gallery" data-reveal>
           <figure class="shot">
-            <img src="assets/work-1.webp" alt="Roof replacement project" width="800" height="600" loading="lazy" decoding="async" />
+            <img src="https://assets.codepen.io/16060153/house4.jpg" alt="Roof replacement project" width="800" height="600" loading="lazy" decoding="async" />
           </figure>
           <figure class="shot">
-            <img src="assets/work-2.webp" alt="Siding installation project" width="800" height="600" loading="lazy" decoding="async" />
+            <img src="https://assets.codepen.io/16060153/house5.jpg" alt="Siding installation project" width="800" height="600" loading="lazy" decoding="async" />
           </figure>
           <figure class="shot">
-            <img src="assets/work-3.webp" alt="Window replacement project" width="800" height="600" loading="lazy" decoding="async" />
+            <img src="https://assets.codepen.io/16060153/house6.jpg" alt="Window replacement project" width="800" height="600" loading="lazy" decoding="async" />
           </figure>
           <figure class="shot">
-            <img src="assets/work-4.webp" alt="Deck rebuild project" width="800" height="600" loading="lazy" decoding="async" />
+            <img src="https://assets.codepen.io/16060153/house7.jpg" alt="Deck rebuild project" width="800" height="600" loading="lazy" decoding="async" />
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- Reviews -->
-    <!--     <section class="section section--alt" id="reviews">
-      <div class="container">
-        <header class="section__head">
-          <h2 class="h2" data-reveal>Homeowners trust us</h2>
-          <p class="lead lead--small" data-reveal>Swap in real snippets (keep them short).</p>
-        </header>
-
-        <div class="grid grid--3" data-reveal>
-          <article class="quote">
-            <p>“On time, clean, and the roof looks fantastic.”</p>
-            <footer class="quote__by">— A. Homeowner</footer>
-          </article>
-          <article class="quote">
-            <p>“Siding upgrade was smooth from quote to finish.”</p>
-            <footer class="quote__by">— J. Homeowner</footer>
-          </article>
-          <article class="quote">
-            <p>“Windows made a noticeable difference immediately.”</p>
-            <footer class="quote__by">— M. Homeowner</footer>
-          </article>
-        </div>
+<!-- REVIEWS -->
+<!-- REVIEWS -->
+<section class="section section--alt crReviews" id="reviews" aria-labelledby="crReviewsTitle">
+  <div class="container">
+    <header class="crReviews__head">
+      <div>
+        <h2 class="crReviews__title" id="crReviewsTitle">Homeowners trust us</h2>
+        <p class="crReviews__sub">Real reviews from real projects.</p>
       </div>
-    </section> -->
 
-    <!-- =========================
-     GOOGLE REVIEWS (SEO-friendly HTML)
-     Renders from /data/google-reviews.json (cached server-side)
-========================= -->
-    <!-- <section class="section section--alt" id="reviews" aria-labelledby="reviews-title"> -->
-    <section class="reviews" id="reviews" aria-labelledby="reviews-title" data-reviews-src="data/google-reviews.json" data-google-url="https://www.google.com/search?q=Classic+Remodeling+reviews">
-      <div class="reviews-inner">
-        <header class="reviews-head">
-          <div class="reviews-titlewrap">
-            <h2 id="reviews-title">Homeowners trust us</h2>
-            <p class="reviews-sub">
-              Real customer feedback — updated automatically as new reviews come in.
-            </p>
+      <a class="crReviews__cta" href="PUT-YOUR-GOOGLE-REVIEWS-LINK" target="_blank" rel="noopener">
+        Read more on Google <span aria-hidden="true">→</span>
+      </a>
+    </header>
+  </div>
+
+  <!-- FULL-WIDTH AUTO SCROLLER (outside container) -->
+  <div class="crMarquee" role="region" aria-label="Customer reviews">
+    <div class="crMarquee__track">
+      <!-- ===== CARD 1 ===== -->
+      <article class="crReview crReveal" data-rating="5" aria-label="Google review from John Davis">
+        <div class="crReview__top">
+          <div class="crReviewer">
+            <img class="crReviewer__avatar"
+                 src="https://assets.codepen.io/16060153/aj.png"
+                 alt="Reviewer profile photo"
+                 loading="lazy" />
+
+            <div class="crReviewer__meta">
+              <div class="crReviewer__nameRow">
+                <span class="crReviewer__name">John Davis -MPT-</span>
+
+                <span class="crG" aria-label="Google review">
+                  <span class="crG__dot crG__dot--b"></span>
+                  <span class="crG__dot crG__dot--r"></span>
+                  <span class="crG__dot crG__dot--y"></span>
+                  <span class="crG__dot crG__dot--g"></span>
+                  <span class="crG__txt">Google</span>
+                </span>
+              </div>
+
+              <div class="crReviewer__row">
+                <div class="crStars" aria-label="5 out of 5 stars"></div>
+                <span class="crReviewer__sep" aria-hidden="true">•</span>
+                <time class="crReviewer__date" datetime="2024-01-01">2024</time>
+              </div>
+            </div>
           </div>
 
-          <div class="reviews-actions">
-            <!-- These get filled by JS once JSON loads -->
-            <div class="reviews-summary" id="reviews-summary" aria-live="polite"></div>
-
-            <a class="btn btn-ghost" id="reviews-google-link" href="#" target="_blank" rel="noopener">
-              Read all on Google
-            </a>
-          </div>
-        </header>
-
-        <!-- Loading skeleton -->
-        <div class="reviews-grid reviews-skeleton" id="reviews-skeleton" aria-hidden="true">
-          <article class="review-card sk"></article>
-          <article class="review-card sk"></article>
-          <article class="review-card sk"></article>
+          <span class="crChip">Decks</span>
         </div>
 
-        <!-- Real cards render here -->
-        <div class="reviews-grid" id="reviews-grid" hidden></div>
+        <div class="crReview__media crGallery" aria-label="Project photos">
+          <img src="https://assets.codepen.io/16060153/Screenshot%202026-01-24%20at%205.12.33%E2%80%AFPM.png" alt="Deck project photo 1" loading="lazy" />
+          <img src="https://assets.codepen.io/16060153/Screenshot%202026-01-24%20at%205.11.55%E2%80%AFPM.png" alt="Deck project photo 2" loading="lazy" />
+        </div>
 
-        <!-- Error state -->
-        <div class="reviews-error" id="reviews-error" hidden>
-          <p><strong>Reviews are temporarily unavailable.</strong></p>
-          <p>
-            Please check back shortly or view them directly on Google.
+        <div class="crReview__body">
+          <p class="crReview__text">
+            We could not be more pleased with the deck resurfacing we had done by Classic Remodeling. From our first almost accidental encounter at a Home Show, to our meetings with Nick to plan the project, to the execution of build with Rudy and his team, every aspect exceeded our expectations. We designed the deck we wanted as there was no attempt to upsell us, as all the advice provided was practical and intelligent. Their bid was totally competitive. At every step of the construction we were consulted so there were no surprises. Plus their cleanup was complete everyday. It was the single best experience with a construction project we have had in 45 years of home ownership. Thank you Classic Remodeling. I recommend them highly.
           </p>
-          <a class="btn btn-primary" id="reviews-google-link-2" href="#" target="_blank" rel="noopener">
-            View on Google
-          </a>
         </div>
-      </div>
-    </section>
 
-    <!-- CTA -->
-    <section class="section section--ctaCenter">
-      <div class="container">
-        <div class="cta-center" data-reveal>
-          <h2 class="cta-title">Ready for a quote?</h2>
-          <p class="cta-sub">Call now or request a quote — we respond within 1 business day.</p>
+        <footer class="crReview__foot">
+          <a class="crReview__link" href="PUT-DIRECT-REVIEW-LINK" target="_blank" rel="noopener">View</a>
+        </footer>
+      </article>
 
-          <div class="cta-actions">
-            <a class="btn btn--primary" href="quote.html">Get a Free Quote</a>
-            <a class="btn btn--ghost" href="tel:+18883711720">Call Now</a>
+      <!-- ===== CARD 2 ===== -->
+      <article class="crReview crReveal" data-rating="5" aria-label="Google review from Rebecca Sullivan">
+        <div class="crReview__top">
+          <div class="crReviewer">
+            <img class="crReviewer__avatar" src="https://assets.codepen.io/16060153/pr.png" alt="Reviewer profile photo" loading="lazy" />
+            <div class="crReviewer__meta">
+              <div class="crReviewer__nameRow">
+                <span class="crReviewer__name">Rebecca Sullivan</span>
+                <span class="crG" aria-label="Google review">
+                  <span class="crG__dot crG__dot--b"></span>
+                  <span class="crG__dot crG__dot--r"></span>
+                  <span class="crG__dot crG__dot--y"></span>
+                  <span class="crG__dot crG__dot--g"></span>
+                  <span class="crG__txt">Google</span>
+                </span>
+              </div>
+              <div class="crReviewer__row">
+                <div class="crStars" aria-label="5 out of 5 stars"></div>
+                <span class="crReviewer__sep" aria-hidden="true">•</span>
+                <time class="crReviewer__date" datetime="2025-01-01">2025</time>
+              </div>
+            </div>
           </div>
+          <span class="crChip">Siding</span>
         </div>
-      </div>
-    </section>
 
+        <div class="crReview__media crGallery" aria-label="Project photos">
+          <img src="https://assets.codepen.io/16060153/reb.jpg" alt="Siding project photo 1" loading="lazy" />
+        </div>
+
+        <div class="crReview__body">
+          <p class="crReview__text">
+            We had a great experience working with Classic Remodeling. Nick was very helpful in the decision making process and everything was completed on time. The new siding looks wonderful.
+          </p>
+        </div>
+
+        <footer class="crReview__foot">
+          <a class="crReview__link" href="PUT-DIRECT-REVIEW-LINK" target="_blank" rel="noopener">View</a>
+        </footer>
+      </article>
+
+      <!-- ===== CARD 3 ===== -->
+      <article class="crReview crReveal" data-rating="5" aria-label="Google review from Don Laningham">
+        <div class="crReview__top">
+          <div class="crReviewer">
+            <img class="crReviewer__avatar" src="https://assets.codepen.io/16060153/d.png" alt="Reviewer profile photo" loading="lazy" />
+            <div class="crReviewer__meta">
+              <div class="crReviewer__nameRow">
+                <span class="crReviewer__name">Don Laningham</span>
+                <span class="crG" aria-label="Google review">
+                  <span class="crG__dot crG__dot--b"></span>
+                  <span class="crG__dot crG__dot--r"></span>
+                  <span class="crG__dot crG__dot--y"></span>
+                  <span class="crG__dot crG__dot--g"></span>
+                  <span class="crG__txt">Google</span>
+                </span>
+              </div>
+              <div class="crReviewer__row">
+                <div class="crStars" aria-label="5 out of 5 stars"></div>
+                <span class="crReviewer__sep" aria-hidden="true">•</span>
+                <time class="crReviewer__date" datetime="2025-10-01">Oct 2025</time>
+              </div>
+            </div>
+          </div>
+          <span class="crChip">Siding</span>
+        </div>
+
+        <div class="crReview__media crGallery" aria-label="Project photos">
+          <img src="https://assets.codepen.io/16060153/ron.jpg" alt="Project photo 1" loading="lazy" />
+        </div>
+
+        <div class="crReview__body">
+          <p class="crReview__text">
+            Classic Remodeling did an outstanding job for us. They removed our existing gas fireplace and replaced it with a beautiful large picture window. We couldn't be happier with the results! The installers were professional and delivered high-quality workmanship. I will definitely turn to Classic Remodeling for any future projects.
+          </p>
+        </div>
+
+        <footer class="crReview__foot">
+          <a class="crReview__link" href="PUT-DIRECT-REVIEW-LINK" target="_blank" rel="noopener">View</a>
+        </footer>
+      </article>
+    </div>
+  </div>
+</section>
     <!-- Footer -->
     <footer class="site-footer" id="footer">
       <div class="container">
